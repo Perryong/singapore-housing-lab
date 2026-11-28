@@ -4,8 +4,9 @@ usage: blender -b --factory-startup -P blender/build_plan3d.py -- <plan.json> <o
 
 Plan coordinates are metres, x right and z down the brochure page. Blender is Z-up, so a plan point (x, z) is
 written as (x, -z, height); the glTF exporter turns that into three.js (x, height, z).
-Walls: one mesh `walls` (window walls as sill and head pieces around the opening). Floors: one mesh per room,
-named `room:<type>:<i>`, material by room type.
+Walls: mesh `walls` (solid walls, plus sill and head pieces around each window opening) and mesh `partitions`, a
+lighter shade. Windows: frame rails at sill and head (`frames`) and a see-through pane (`glass`). Floors: one mesh per
+room, named `room:<type>:<i>`, timber or tile by room type.
 """
 import json, sys
 from pathlib import Path
@@ -17,11 +18,10 @@ SRC, OUT = (Path(a) for a in sys.argv[sys.argv.index('--') + 1:][:2])
 J = json.loads(SRC.read_text())
 
 WALL_H, SILL, HEAD, SLAB, MIN_T = 2.8, 1.0, 2.1, 0.05, 0.08
-COLOURS = {   # muted but distinct, readable from above
-    'bedroom': (0.55, 0.70, 0.90), 'living': (0.95, 0.80, 0.50), 'kitchen': (0.92, 0.62, 0.48),
-    'bath': (0.50, 0.80, 0.80), 'yard': (0.72, 0.72, 0.66), 'shelter': (0.55, 0.55, 0.60),
-    'ledge': (0.80, 0.80, 0.78), 'other': (0.84, 0.80, 0.72)}
-WALL = (0.95, 0.94, 0.91)
+TIMBER, TILE = (0.42, 0.24, 0.12), (0.52, 0.56, 0.58)
+COLOURS = {'bedroom': TIMBER, 'living': TIMBER, 'other': TIMBER, 'kitchen': TILE, 'bath': TILE, 'yard': TILE,
+           'shelter': (0.45, 0.45, 0.47), 'ledge': (0.60, 0.60, 0.58)}
+WALL, PARTITION, FRAME, RAIL = (0.82, 0.81, 0.78), (0.95, 0.94, 0.91), (0.15, 0.15, 0.16), 0.05
 
 
 def material(name, rgb, rough=0.9):
@@ -53,14 +53,22 @@ def obj(name, bm, mat):
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
-bm = bmesh.new()
+bm, part, frames, glass = bmesh.new(), bmesh.new(), bmesh.new(), bmesh.new()
 for w in J['walls']:
     x0, z0, x1, z1 = w['rect']
     if w['kind'] == 'window':
         box(bm, x0, z0, x1, z1, 0, SILL); box(bm, x0, z0, x1, z1, HEAD, WALL_H)
+        box(frames, x0, z0, x1, z1, SILL, SILL + RAIL); box(frames, x0, z0, x1, z1, HEAD - RAIL, HEAD)
+        box(glass, x0, z0, x1, z1, SILL + RAIL, HEAD - RAIL)
     else:
-        box(bm, x0, z0, x1, z1, 0, WALL_H)
+        box(bm if w['kind'] == 'solid' else part, x0, z0, x1, z1, 0, WALL_H)
 obj('walls', bm, material('wall', WALL, 0.95))
+obj('partitions', part, material('partition', PARTITION, 0.95))
+obj('frames', frames, material('frame', FRAME, 0.4))
+g = material('glass', (0.75, 0.88, 0.95), 0.05)
+next(n for n in g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Alpha'].default_value = 0.25
+g.surface_render_method = 'BLENDED'                       # exported as alphaMode BLEND
+obj('glass', glass, g)
 
 mats = {t: material(f'floor-{t}', c) for t, c in COLOURS.items()}
 for i, r in enumerate(J['rooms']):

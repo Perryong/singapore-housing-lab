@@ -24,4 +24,8 @@ xs = [p[0] for r_ in J['rooms'] for p in r_['poly']]
 zs = [p[1] for r_ in J['rooms'] for p in r_['poly']]
 for got, want in ((pos['max'][0] - pos['min'][0], max(xs) - min(xs)), (pos['max'][2] - pos['min'][2], max(zs) - min(zs))):
     assert abs(got / want - 1) < 0.1, (got, want)                          # walls frame the rooms
+assert {'partitions', 'frames', 'glass'} <= set(names), names
+glass = G['materials'][G['meshes'][G['nodes'][names.index('glass')]['mesh']]['primitives'][0]['material']]
+assert glass.get('alphaMode') == 'BLEND', glass                           # see-through, so the sun patch shows
+assert len(b) < 100_000, len(b)
 print('ok')
