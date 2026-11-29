@@ -31,7 +31,7 @@ export async function openPlan3d(holder, stem, { isStale = () => false } = {}) {
   sun.position.set(-8, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); sun.shadow.bias = -0.0005;
   scene.add(sun, sun.target);
-  gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.name === 'walls'; o.receiveShadow = true; } });
+  gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = !o.name.startsWith('room:') && o.name !== 'glass'; o.receiveShadow = true; } });
   scene.add(gltf.scene);
   const box = new THREE.Box3().setFromObject(gltf.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(size.x + 6, size.z + 6), new THREE.MeshLambertMaterial({ color: 0xE6EAE4 }));
