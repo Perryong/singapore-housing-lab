@@ -1,238 +1,238 @@
 {
- "asOf": "2026-11",
- "nTrain": 232167,
- "nTest": 12148,
+ "asOf": "2026-12",
+ "nTrain": 234290,
+ "nTest": 12012,
  "model": {
-  "mdape": 3.05,
-  "within5": 71.2,
-  "within10": 93.5
+  "mdape": 3.09,
+  "within5": 70.6,
+  "within10": 93.6
  },
  "baselines": {
-  "Town x type median price": 9.22,
-  "Town x type median $/sqm x area": 9.72,
-  "Linear model (same features)": 6.68
+  "Town x type median price": 9.29,
+  "Town x type median $/sqm x area": 9.74,
+  "Linear model (same features)": 6.9
  },
  "byType": [
   {
    "k": "1 ROOM",
-   "n": 4,
-   "mdape": 3.02
+   "n": 2,
+   "mdape": 5.16
   },
   {
    "k": "2 ROOM",
-   "n": 351,
-   "mdape": 3.0
+   "n": 314,
+   "mdape": 2.84
   },
   {
    "k": "3 ROOM",
-   "n": 2649,
-   "mdape": 3.13
+   "n": 2548,
+   "mdape": 3.16
   },
   {
    "k": "4 ROOM",
-   "n": 5238,
-   "mdape": 2.85
+   "n": 5163,
+   "mdape": 2.91
   },
   {
    "k": "5 ROOM",
-   "n": 3037,
-   "mdape": 3.26
+   "n": 3082,
+   "mdape": 3.37
   },
   {
    "k": "EXECUTIVE",
-   "n": 862,
-   "mdape": 3.54
+   "n": 895,
+   "mdape": 3.12
   },
   {
    "k": "MULTI-GENERATION",
-   "n": 7,
-   "mdape": 10.54
+   "n": 8,
+   "mdape": 11.07
   }
  ],
  "byFloors": [
   {
    "k": "1-6",
-   "n": 4785,
+   "n": 4774,
    "mdape": 3.11
   },
   {
    "k": "7-12",
-   "n": 4799,
-   "mdape": 2.97
+   "n": 4729,
+   "mdape": 3.01
   },
   {
    "k": "13-24",
-   "n": 2217,
-   "mdape": 3.09
+   "n": 2170,
+   "mdape": 3.15
   },
   {
    "k": "25+",
-   "n": 347,
-   "mdape": 3.31
+   "n": 339,
+   "mdape": 3.4
   }
  ],
  "byTown": [
   {
    "k": "MARINE PARADE",
-   "n": 66,
-   "mdape": 6.38
-  },
-  {
-   "k": "BUKIT TIMAH",
-   "n": 33,
-   "mdape": 5.13
+   "n": 72,
+   "mdape": 5.43
   },
   {
    "k": "CENTRAL AREA",
-   "n": 86,
-   "mdape": 4.73
+   "n": 89,
+   "mdape": 5.36
+  },
+  {
+   "k": "BUKIT TIMAH",
+   "n": 29,
+   "mdape": 5.26
   },
   {
    "k": "BISHAN",
-   "n": 228,
-   "mdape": 4.62
-  },
-  {
-   "k": "BUKIT MERAH",
-   "n": 433,
-   "mdape": 4.15
+   "n": 229,
+   "mdape": 4.65
   },
   {
    "k": "QUEENSTOWN",
    "n": 400,
-   "mdape": 4.04
+   "mdape": 4.21
   },
   {
-   "k": "JURONG EAST",
-   "n": 224,
-   "mdape": 3.99
+   "k": "BUKIT MERAH",
+   "n": 423,
+   "mdape": 4.0
   },
   {
    "k": "ANG MO KIO",
-   "n": 407,
-   "mdape": 3.91
+   "n": 401,
+   "mdape": 3.85
   },
   {
-   "k": "TOA PAYOH",
-   "n": 503,
-   "mdape": 3.76
+   "k": "JURONG EAST",
+   "n": 234,
+   "mdape": 3.79
   },
   {
    "k": "KALLANG/WHAMPOA",
-   "n": 401,
-   "mdape": 3.75
+   "n": 389,
+   "mdape": 3.68
+  },
+  {
+   "k": "TOA PAYOH",
+   "n": 509,
+   "mdape": 3.61
   },
   {
    "k": "GEYLANG",
-   "n": 278,
-   "mdape": 3.64
+   "n": 270,
+   "mdape": 3.56
   },
   {
    "k": "CLEMENTI",
-   "n": 224,
-   "mdape": 3.44
-  },
-  {
-   "k": "BUKIT PANJANG",
-   "n": 368,
-   "mdape": 3.43
-  },
-  {
-   "k": "BEDOK",
-   "n": 691,
-   "mdape": 3.31
+   "n": 230,
+   "mdape": 3.39
   },
   {
    "k": "SERANGOON",
-   "n": 209,
-   "mdape": 3.12
+   "n": 203,
+   "mdape": 3.34
   },
   {
-   "k": "HOUGANG",
-   "n": 615,
-   "mdape": 3.0
+   "k": "BEDOK",
+   "n": 697,
+   "mdape": 3.28
   },
   {
-   "k": "JURONG WEST",
-   "n": 687,
-   "mdape": 2.95
-  },
-  {
-   "k": "SENGKANG",
-   "n": 869,
-   "mdape": 2.9
-  },
-  {
-   "k": "YISHUN",
-   "n": 761,
-   "mdape": 2.87
-  },
-  {
-   "k": "WOODLANDS",
-   "n": 846,
-   "mdape": 2.86
+   "k": "BUKIT PANJANG",
+   "n": 383,
+   "mdape": 3.22
   },
   {
    "k": "PUNGGOL",
-   "n": 852,
-   "mdape": 2.84
+   "n": 843,
+   "mdape": 3.1
+  },
+  {
+   "k": "HOUGANG",
+   "n": 596,
+   "mdape": 3.07
+  },
+  {
+   "k": "JURONG WEST",
+   "n": 701,
+   "mdape": 3.07
+  },
+  {
+   "k": "YISHUN",
+   "n": 724,
+   "mdape": 2.88
   },
   {
    "k": "SEMBAWANG",
-   "n": 387,
-   "mdape": 2.79
+   "n": 412,
+   "mdape": 2.78
+  },
+  {
+   "k": "WOODLANDS",
+   "n": 826,
+   "mdape": 2.77
+  },
+  {
+   "k": "SENGKANG",
+   "n": 821,
+   "mdape": 2.76
   },
   {
    "k": "BUKIT BATOK",
-   "n": 655,
-   "mdape": 2.62
-  },
-  {
-   "k": "CHOA CHU KANG",
-   "n": 495,
-   "mdape": 2.51
-  },
-  {
-   "k": "PASIR RIS",
-   "n": 376,
-   "mdape": 2.51
+   "n": 626,
+   "mdape": 2.63
   },
   {
    "k": "TAMPINES",
-   "n": 1054,
-   "mdape": 2.48
+   "n": 1063,
+   "mdape": 2.58
+  },
+  {
+   "k": "CHOA CHU KANG",
+   "n": 492,
+   "mdape": 2.42
+  },
+  {
+   "k": "PASIR RIS",
+   "n": 350,
+   "mdape": 2.42
   }
  ],
  "backtest": [
   {
-   "test": "2023-12 +6 mo",
-   "n": 13654,
-   "mdape": 3.25
+   "test": "2024-01 +6 mo",
+   "n": 13821,
+   "mdape": 3.3
   },
   {
-   "test": "2024-06 +6 mo",
-   "n": 14070,
-   "mdape": 3.65
+   "test": "2024-07 +6 mo",
+   "n": 14011,
+   "mdape": 3.58
   },
   {
-   "test": "2024-12 +6 mo",
-   "n": 12978,
-   "mdape": 3.11
+   "test": "2025-01 +6 mo",
+   "n": 13126,
+   "mdape": 2.99
   },
   {
-   "test": "2025-06 +6 mo",
-   "n": 12194,
-   "mdape": 2.81
+   "test": "2025-07 +6 mo",
+   "n": 11958,
+   "mdape": 2.85
   },
   {
-   "test": "2025-12 +6 mo",
-   "n": 12125,
-   "mdape": 3.0
+   "test": "2026-01 +6 mo",
+   "n": 12224,
+   "mdape": 3.03
   },
   {
    "test": "latest 6 months",
-   "n": 12148,
-   "mdape": 3.05
+   "n": 12012,
+   "mdape": 3.09
   }
  ]
 }
