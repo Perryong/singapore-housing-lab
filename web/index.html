@@ -7,6 +7,8 @@
 <link rel="canonical" href="https://singapore-housing-lab.vercel.app/web/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23E8931C%27/%3E%3C/svg%3E">
 <meta name="description" content="See how much direct sun reaches every unit in Singapore HDB BTO projects, hour by hour, in 3D, with nearby resale prices and an ML resale estimate.">
+<meta property="og:type" content="website"><meta property="og:title" content="BTOlab: sun, price, value and commute for Singapore BTO flats"><meta property="og:description" content="See how much direct sun reaches every unit in Singapore HDB BTO projects, hour by hour, in 3D, with nearby resale prices and an ML resale estimate."><meta property="og:url" content="https://singapore-housing-lab.vercel.app/web/">
+<meta property="og:image" content="https://singapore-housing-lab.vercel.app/web/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -57,6 +59,7 @@
     <h2 id="pickerTitle">Choose a project</h2>
     <button class="x" id="pickClose" aria-label="Close">×</button>
   </div>
+  <p id="pickMsg" class="pick-msg" role="alert" hidden></p>
   <input id="pickSearch" type="search" placeholder="Search project, town or flat type" aria-label="Search projects">
   <p class="cmp-key"><span class="sw bto"></span>BTO: new flat from HDB, official launch price <span class="sw rs"></span>Resale: flats sold nearby, last 24 months</p>
   <div id="pickList"></div>
