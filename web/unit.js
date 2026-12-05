@@ -71,6 +71,7 @@ export function unitCardHtml(P, base, st, u, cur, wx = null) {
       <button class="btn" data-a="up" ${u.floor >= st.floors ? 'disabled' : ''}>Floor up</button>
       <button class="btn" data-a="down" ${u.floor <= st.first ? 'disabled' : ''}>Floor down</button>
       <button class="btn" data-a="view">View from window</button>
+      <button class="btn" data-a="share">Share</button>
       <button class="btn" data-a="clear">Clear selection</button>
     </div></div>`;
 }
