@@ -43,7 +43,10 @@ $('#change').addEventListener('click', () => { renderPicker($('#pickSearch').val
 $('#pickClose').addEventListener('click', () => picker.close());
 picker.addEventListener('click', e => { if (e.target === picker) picker.close(); });
 $('#pickSearch').addEventListener('input', e => renderPicker(e.target.value));
-if (!asked) { renderPicker(); picker.showModal(); }
+if (asked !== pid) {                                              // no project, or an unknown one: say so and let them choose
+  if (asked) { $('#pickMsg').textContent = `Project not found: "${asked}". Choose a project below.`; $('#pickMsg').hidden = false; }
+  renderPicker(); picker.showModal();
+}
 
 // "How it works": the heliodon figure, fetched and started only when opened; fresh DOM each time
 const howDlg = $('#howDlg'); let howHtml = null, stopHow = null;
@@ -632,7 +635,7 @@ function renderUnitCard() {
 function select(no, floor) {
   selStack = no; const st = stacks.find(s => s.no === no);
   if (st && floor == null) floor = st.units[Math.floor(st.units.length / 2)].floor;
-  selFloor = floor; updateOutlines(); paint(); renderUnitCard(); renderTable(); keepPick();
+  selFloor = floor; updateOutlines(); paint(); renderUnitCard(); renderTable(); keepPick(); setFlatUrl();
   if (rtab === 'value') renderValue(); else if (rtab === 'commute') renderCommute();   // not in renderUnitCard: that runs every frame while playing
   const phone = matchMedia('(max-width:820px)').matches;            // phones: the card sits under the 3D view, the table further down
   (phone ? $('#unitCard') : document.querySelector(`#tbody tr[data-s="${no}"]`))?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -643,8 +646,20 @@ $('#unitCard').addEventListener('click', e => {
   else if (a === 'down' && selFloor > st.first) select(selStack, selFloor - 1);
   else if (a === 'layout') openLayout(st.no);
   else if (a === 'view') enterWindow();
-  else if (a === 'clear') { selStack = selFloor = null; camGoal = null; updateOutlines(); paint(); renderUnitCard(); renderTable(); keepPick(); if (rtab === 'value') renderValue(); else if (rtab === 'commute') renderCommute(); }
+  else if (a === 'share') shareFlat(e.target.closest('button'));
+  else if (a === 'clear') { selStack = selFloor = null; camGoal = null; updateOutlines(); paint(); renderUnitCard(); renderTable(); keepPick(); setFlatUrl(); if (rtab === 'value') renderValue(); else if (rtab === 'commute') renderCommute(); }
 });
+// the flat on screen lives in the URL (?p=<project>&u=<floor>-<stack>), so a copied or shared link opens it
+function setFlatUrl() {
+  const q = new URLSearchParams(location.search); q.set('p', pid);
+  if (selStack == null) q.delete('u'); else q.set('u', `${pad(selFloor)}-${pad(selStack)}`);
+  history.replaceState(history.state, '', `?${q}`);
+}
+async function shareFlat(btn) {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: `#${pad(selFloor)}-${pad(selStack)} · ${P.name}`, url }); } catch {} return; }   // a cancelled share rejects
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; } catch { prompt('Copy this link', url); }
+}
 $('#winUp').addEventListener('click', () => select(selStack, selFloor + 1));
 $('#winDown').addEventListener('click', () => select(selStack, selFloor - 1));
 $('#winTurn').addEventListener('click', () => { win.face++; showWindow(); });
@@ -836,5 +851,9 @@ function loop(now) {
 }
 window.__wxView = { state: () => ({ ...wx }), fx: () => wxFx?.visible() ?? null, mode: () => mode, unit: (no, floor) => { const u = stacks.find(s => s.no === no).units.find(u => u.floor === floor); return { rainSt: u.rainSt, windSt: u.windSt, flux: u.rainFlux }; }, cur: () => ({ ...cur }), isLive: () => live, tick: wxTick, expire: () => { wxDue = {}; } };   // test hook
 timeIn.value = Math.round(cur.min / 5) * 5; setDateInput(); refreshDay(); addLabels(); renderWeatherUI();
+{ // a shared link: open its flat, or drop a stack/floor this project doesn't have
+  const u = new URLSearchParams(location.search).get('u'), [f, no] = (u || '').split('-').map(Number), st = stacks.find(s => s.no === no);
+  if (asked === pid && st?.units.some(x => x.floor === f)) select(no, f); else if (u != null) setFlatUrl();
+}
 document.fonts?.ready.then(addLabels);
 requestAnimationFrame(t => { lastT = t; loop(t); });

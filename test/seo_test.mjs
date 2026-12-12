@@ -1,11 +1,11 @@
 // Crawlable pages from tools/build_seo.js match the catalogue and carry real facts as text.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 const INDEX = JSON.parse(readFileSync('projects/index.json'));
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 // .vercelignore is an allow-list: anything not named here 404s in production.
 const deployed = readFileSync('.vercelignore', 'utf8');
-for (const path of ['/bto', '/robots.txt', '/sitemap.xml']) assert.ok(deployed.includes(`!${path}\n`), `${path} not deployed`);
+for (const path of ['/bto', '/404.html', '/robots.txt', '/sitemap.xml']) assert.ok(deployed.includes(`!${path}\n`), `${path} not deployed`);
 assert.match(readFileSync('robots.txt', 'utf8'), /Sitemap: https:\/\/singapore-housing-lab\.vercel\.app\/sitemap\.xml/);
 assert.equal(sitemap.match(/<loc>/g).length, INDEX.length + 4);   // /web/, weather, future, /bto/
 assert.ok(sitemap.includes('/web/weather.html</loc>'));
@@ -22,6 +22,8 @@ for (const p of INDEX) {
   assert.ok(h.includes(`rel="canonical" href="https://singapore-housing-lab.vercel.app/bto/${p.id}/"`), p.id);
   assert.ok(h.includes(`href="/web/?p=${encodeURIComponent(p.id)}"`), p.id);
   assert.equal(JSON.parse(h.match(/ld\+json">(.*?)<\/script>/)[1]).numberOfAccommodationUnits, p.units);
+  assert.ok(h.includes(`og:image" content="https://singapore-housing-lab.vercel.app/projects/${encodeURIComponent(p.id)}/og.jpg"`), `${p.id}: no og:image`);
+  assert.ok(statSync(`projects/${p.id}/og.jpg`).size < 300_000, `${p.id}: og.jpg missing or over 300 KB (WhatsApp skips it)`);
   assert.ok(!/undefined|NaN|null/.test(h.replace(/<script[\s\S]*?<\/script>/, '')), `${p.id}: bad value in page`);
 }
 assert.equal(titles.size, INDEX.length); assert.equal(descs.size, INDEX.length);       // no duplicate titles or descriptions
@@ -32,4 +34,13 @@ if (up) assert.match(readFileSync(`bto/${up.id}/index.html`, 'utf8'), /releases 
 const hill = readFileSync('bto/toa-payoh-caldecott-oct-2026/index.html', 'utf8');
 assert.match(hill, /Toa Payoh Hillside/); assert.match(hill, /4-room with balcony \(4RMB\)/); assert.match(hill, /Community Care Apartment \(CCA\)/);
 assert.ok(!/<td>2RF1 \(2RF1\)/.test(hill), 'raw code as a flat name');
+// link previews on the app's own pages, and the branded 404 that links back
+for (const f of ['index', 'future', 'weather', 'build']) {
+  const h = readFileSync(`web/${f}.html`, 'utf8');
+  for (const k of ['og:title', 'og:description', 'og:url']) assert.match(h, new RegExp(`property="${k}" content="[^"]+"`), `${f}.html: ${k}`);
+  assert.ok(h.includes('og:image" content="https://singapore-housing-lab.vercel.app/web/og.jpg"') && h.includes('twitter:card'), `${f}.html: og:image`);
+}
+assert.ok(statSync('web/og.jpg').size < 300_000);
+const nf = readFileSync('404.html', 'utf8');
+assert.ok(nf.includes('href="/web/"') && nf.includes('href="/bto/"') && nf.includes('noindex'));
 console.log('ok');

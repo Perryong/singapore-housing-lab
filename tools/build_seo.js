@@ -19,10 +19,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 @media(prefers-color-scheme:dark){body{background:#14191A;color:#E8EDEA}a{color:#F0B566}th,td{border-color:#39454A}.m{color:#A8B5B8}.tag{background:#39454A}}`;
 const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${
   rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const page = (title, desc, path, body, ld) => `<!doctype html>
+const page = (title, desc, path, body, ld, img = '/web/og.jpg') => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${path}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}<style>${CSS}</style></head>
 <body><nav class="m"><a href="/bto/">All BTO projects</a> · <a href="/web/">Open BTOlab</a></nav>
 ${body}
@@ -61,7 +62,7 @@ function projectPage(p) {
     table(['To', 'Minutes'], hubs.map((h, i) => h && [esc(C.hubPts[i][0]), h[0]]).filter(Boolean))}`;
   const ld = { '@context': 'https://schema.org', '@type': 'ApartmentComplex', name: `${p.name} BTO`, url: `${SITE}/bto/${p.id}/`, numberOfAccommodationUnits: p.units,
     address: { '@type': 'PostalAddress', addressLocality: p.town, addressCountry: 'SG' }, geo: { '@type': 'GeoCoordinates', latitude: P.site.lat, longitude: P.site.lon } };
-  return page(title, desc, `/bto/${p.id}/`, body, ld);
+  return page(title, desc, `/bto/${p.id}/`, body, ld, `/projects/${encodeURIComponent(p.id)}/og.jpg`);
 }
 
 const INDEX = JSON.parse(readFileSync(join(ROOT, 'projects/index.json')));
