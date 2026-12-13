@@ -20,3 +20,18 @@ assert.ok(!rough({ prices: KK.prices }, '2RF1'), 'no annex comparables at all: n
 assert.deepEqual(sizeOf(KK, '4RM'), [89, 958]);
 assert.equal(sizeOf(KK, 'RENT')[0], KK.categories.RENT.size[0]);
 console.log('ok: rough estimates, floor areas');
+// MOP and subsidy recovery next to the gap: earliest sale year for every flat, recovery % for Plus/Prime
+import { mopOf, mopHtml } from '../web/value.js';
+assert.deepEqual(mopOf(KK, '4RM'), { years: 10, keys: 'Mar 2029', ends: 2039 });          // Feb 2026 + 37 months + 10 years
+const SD = JSON.parse(readFileSync('projects/sembawang-deck/project.json'));
+assert.equal(mopOf(SD, Object.keys(SD.prices)[0]).years, 5);
+assert.equal(mopOf({ launch: 'Feb 2027' }, 'x').years, null);                               // upcoming: classification unknown
+const mh = mopHtml(KK, '4RM', 992000);
+assert.match(mh, /Earliest sale around 2039/); assert.match(mh, /Subsidy recovery 6%/); assert.match(mh, /about \$60k of this estimate/); assert.match(mh, /not profit/);
+assert.ok(!/Subsidy recovery/.test(mopHtml(SD, Object.keys(SD.prices)[0], 500000)), 'Standard flats have no recovery');
+assert.ok(!/not profit/.test(mopHtml(KK, '4RM')), 'no gap shown, no gap note');
+for (const id of JSON.parse(readFileSync('projects/index.json')).map(p => p.id)) {
+  const P = JSON.parse(readFileSync(`projects/${id}/project.json`));
+  assert.equal(!!P.subsidyRecovery, /Plus|Prime/.test(P.classification || ''), `${id}: subsidy recovery rate missing or on a Standard project`);
+}
+console.log('ok: MOP and subsidy recovery');
