@@ -44,5 +44,15 @@ with sync_playwright() as p:
     assert not page.is_visible('#pickMsg')
 
     assert not errors, errors
+
+    # a failed load says so, with a retry link, instead of "Loading model…" forever (issue 47)
+    for pat, text in [('**/projects/index.json', "Couldn't load the list of projects"), ('**/kim-keat-crest/project.json', "Couldn't load this project's data"),
+                      ('**/kim-keat-crest/model.glb', "Couldn't load the 3D model")]:
+        pg = b.new_page(); pg.route(pat, lambda r: r.abort())
+        pg.goto(root + '?p=kim-keat-crest')
+        pg.wait_for_selector('#loading[role=alert]', timeout=60000)
+        msg = pg.text_content('#loading')
+        assert text in msg and 'Try again' in msg, (pat, msg)
+        pg.close()
     b.close()
 print('ok')
