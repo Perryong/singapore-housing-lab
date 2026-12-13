@@ -7,7 +7,7 @@ const sitemap = readFileSync('sitemap.xml', 'utf8');
 const deployed = readFileSync('.vercelignore', 'utf8');
 for (const path of ['/bto', '/404.html', '/robots.txt', '/sitemap.xml']) assert.ok(deployed.includes(`!${path}\n`), `${path} not deployed`);
 assert.match(readFileSync('robots.txt', 'utf8'), /Sitemap: https:\/\/singapore-housing-lab\.vercel\.app\/sitemap\.xml/);
-assert.equal(sitemap.match(/<loc>/g).length, INDEX.length + 4);   // /web/, weather, future, /bto/
+assert.equal(sitemap.match(/<loc>/g).length, INDEX.length + 5);   // /web/, weather, future, about, /bto/
 assert.ok(sitemap.includes('/web/weather.html</loc>'));
 assert.ok(sitemap.includes('/web/future.html</loc>'));
 for (const p of INDEX) assert.ok(Number.isFinite(p.lat) && Number.isFinite(p.lon), `${p.id}: no coordinates for the weather map`);
@@ -43,4 +43,10 @@ for (const f of ['index', 'future', 'weather', 'build']) {
 assert.ok(statSync('web/og.jpg').size < 300_000);
 const nf = readFileSync('404.html', 'utf8');
 assert.ok(nf.includes('href="/web/"') && nf.includes('href="/bto/"') && nf.includes('noindex'));
+// every page links to About and feedback (issue 46)
+for (const f of ['web/index.html', 'web/future.html', 'web/weather.html', 'web/build.html', '404.html', 'bto/index.html', `bto/${INDEX[0].id}/index.html`]) {
+  const h = readFileSync(f, 'utf8');
+  assert.ok(/href="(\/web\/)?about\.html[#"]/.test(h) && /feedback/i.test(h), `${f}: no About/feedback link`);
+}
+assert.match(readFileSync('web/about.html', 'utf8'), /id="feedback"[\s\S]*issues\/new[\s\S]*id="privacy"/);
 console.log('ok');
