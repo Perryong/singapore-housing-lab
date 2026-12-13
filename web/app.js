@@ -27,7 +27,9 @@ function fail(msg) {
 }
 const getJson = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const INDEX = await getJson('../projects/index.json').catch(() => fail("Couldn't load the list of projects. Check your connection."));
-const asked = new URLSearchParams(location.search).get('p');
+const linked = new URLSearchParams(location.search).get('p');
+const asked = linked?.replace(/-oct-2026$/, '-nov-2026');   // Nov 2026 projects were first published as *-oct-2026 (issue 45)
+if (asked !== linked) history.replaceState(null, '', location.href.replace(`p=${linked}`, `p=${asked}`));
 // no project in the URL: open the newest launched project with a model, and show the picker
 const pid = INDEX.some(p => p.id === asked) ? asked : (INDEX.find(p => p.status === 'launched' && p.hasLayout) || INDEX[0]).id;
 const base = `../projects/${encodeURIComponent(pid)}/`;

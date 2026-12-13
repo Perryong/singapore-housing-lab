@@ -27,10 +27,13 @@ with sync_playwright() as p:
     w = page.evaluate("[document.querySelector('#tableWrap').clientWidth, document.querySelector('#tableWrap').scrollWidth]")
     assert w[1] <= w[0], f'stack table overflows: {w}'
 
-    row = page.locator('#tbody tr').nth(6); row.scroll_into_view_if_needed(); row.click(); page.wait_for_timeout(1500)
-    tabs, card = page.evaluate("[document.querySelector('.rtabs').getBoundingClientRect().top, document.querySelector('#unitCard .unit-no').getBoundingClientRect().top]")
+    row = page.locator('#tbody tr').nth(6); row.scroll_into_view_if_needed(); row.click()
+    # the card scrolls (smoothly) to just under the stuck tabs: not under them, not still off-screen
+    gap = "document.querySelector('#unitCard').getBoundingClientRect().top - document.querySelector('.rtabs').getBoundingClientRect().bottom"
+    try: page.wait_for_function(f'({gap}) >= 0 && ({gap}) < 16', timeout=10000)
+    except Exception: raise AssertionError(f'unit card is {page.evaluate(gap)}px below the tabs')
+    tabs = page.evaluate("document.querySelector('.rtabs').getBoundingClientRect().top")
     assert abs(tabs - head) < 2, f'tabs at {tabs}, header ends at {head}'
-    assert card > tabs, f'unit number ({card}) hidden under the tabs ({tabs})'
     assert not errors, errors
     b.close()
 print('ok: phone layout')

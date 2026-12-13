@@ -31,7 +31,7 @@ const launched = INDEX.find(p => p.status === 'launched'), up = INDEX.find(p => 
 assert.match(readFileSync(`bto/${launched.id}/index.html`, 'utf8'), /HDB launch prices/);
 if (up) assert.match(readFileSync(`bto/${up.id}/index.html`, 'utf8'), /releases prices and the site plan at the sales launch/);
 // flat types are named in words, and codes sharing a legend category (4RM, 4RMB) keep their own names
-const hill = readFileSync('bto/toa-payoh-caldecott-oct-2026/index.html', 'utf8');
+const hill = readFileSync('bto/toa-payoh-caldecott-nov-2026/index.html', 'utf8');
 assert.match(hill, /Toa Payoh Hillside/); assert.match(hill, /4-room with balcony \(4RMB\)/); assert.match(hill, /Community Care Apartment \(CCA\)/);
 assert.ok(!/<td>2RF1 \(2RF1\)/.test(hill), 'raw code as a flat name');
 // link previews on the app's own pages, and the branded 404 that links back
@@ -43,6 +43,13 @@ for (const f of ['index', 'future', 'weather', 'build']) {
 assert.ok(statSync('web/og.jpg').size < 300_000);
 const nf = readFileSync('404.html', 'utf8');
 assert.ok(nf.includes('href="/web/"') && nf.includes('href="/bto/"') && nf.includes('noindex'));
+// Nov 2026 projects: new ids only in the sitemap, old URLs 301 to them (issue 45)
+assert.ok(!/-oct-2026/.test(sitemap), 'sitemap still lists an -oct-2026 URL');
+const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects;
+for (const p of INDEX.filter(p => p.id.endsWith('-nov-2026')))
+  for (const d of ['bto', 'projects'])
+    assert.ok(redirects.some(r => r.source === `/${d}/${p.id.replace('-nov-', '-oct-')}/:path*` && r.destination === `/${d}/${p.id}/:path*` && r.statusCode === 301), `no 301 for ${d}/${p.id}`);
+
 // every page links to About and feedback (issue 46)
 for (const f of ['web/index.html', 'web/future.html', 'web/weather.html', 'web/build.html', '404.html', 'bto/index.html', `bto/${INDEX[0].id}/index.html`]) {
   const h = readFileSync(f, 'utf8');
