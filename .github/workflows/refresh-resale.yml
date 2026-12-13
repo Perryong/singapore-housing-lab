@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # brochure check (issue 42) and the sales-status reminder
 
 concurrency:
   group: refresh-resale
@@ -66,6 +67,28 @@ jobs:
           node tools/build_seo.js
       - name: Tests
         run: npm test
+
+      - name: New HDB brochures (floor plans can be added)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/check_brochures.py | while read -r id url; do
+            gh issue view 42 --comments | grep -qF "$url" && continue        # already reported
+            echo "::notice::brochure online for $id: $url"
+            gh issue comment 42 --body "HDB's sales brochure for \`$id\` is online: $url. Floor plans and 3D plans can be added now (tools/extract_layouts.py, tools/extract_plan3d.py, blender/build_plan3d.py)."
+          done
+
+      - name: Sales-status reminder (listing-status.json not checked for 60 days)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          msg=$(node --input-type=module -e "import { staleWarning } from './tools/listing_status.js'; import { readFileSync } from 'node:fs'; console.log(staleWarning(JSON.parse(readFileSync('reference/hdb/listing-status.json'))) ?? '')")
+          [ -z "$msg" ] && exit 0
+          title='Check which BTO projects are closed'
+          [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number -q '.[].number')" ] && exit 0   # one open reminder at a time
+          gh issue create --title "$title" --body "$msg. Check HDB's Flat Portal and the latest sales exercise, update reference/hdb/listing-status.json (\`since\`, \`source\`, \`reviewed\`), then run node tools/make_index.js and node tools/build_seo.js."
 
       - name: Commit to the branch this run is on
         run: |

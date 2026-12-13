@@ -11,7 +11,10 @@ export function plan2world(P, px, py) {
 
 // category = longest category key that prefixes the unit code ('BPS4' -> 'BPS', '2RF1' -> '2RF', 'CP1p' -> 'CP')
 export const catOf = (P, code) => Object.keys(P.categories).filter(k => code.startsWith(k)).sort((a, b) => b.length - a.length)[0];
+// [sqm, sq ft]: HDB's own floor area for this project (price annex) when known, else the site-plan legend's
 export const sizeOf = (P, code) => {
+  const pk = Object.keys(P.prices || {}).filter(k => code.startsWith(k) && P.prices[k].sqm).sort((a, b) => b.length - a.length)[0];
+  if (pk) return [P.prices[pk].sqm, Math.round(P.prices[pk].sqm * 10.764)];
   const o = Object.entries(P.sizeOverrides || {}).find(([k]) => code.startsWith(k));
   return o ? o[1] : P.categories[catOf(P, code)].size;
 };

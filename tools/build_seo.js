@@ -5,6 +5,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc, money, range } from '../web/format.js';
 import { catOf } from '../web/project.js';
+import { roughType, ROUGH_NOTE } from '../web/value.js';
+import { closedText, day } from '../web/picker.js';
 // flat names by price code, for launched projects with no site-plan legend (categories) yet
 const FLAT = { CCA: 'Community Care Apartment', '2RF1': '2-room Flexi (smaller)', '2RF2': '2-room Flexi', '3RM': '3-room', '4RM': '4-room',
   '4RMB': '4-room with balcony', '5RM': '5-room', '3GEN': '3Gen' };
@@ -38,7 +40,7 @@ function projectPage(p) {
   const price = sale.length ? ` From ${money(Math.min(...lows))} to ${money(Math.max(...highs))}.` : '';
   const title = `${p.name} BTO (${p.launch}): ${sale.length ? 'prices, ' : ''}sun, value and commute | BTOlab`;
   const desc = `${p.name}${p.name.includes(p.town) ? '' : `, ${p.town}`}: ${p.units.toLocaleString('en-SG')} HDB BTO units, ${p.status === 'upcoming' ? 'upcoming in' : 'launched'} ${p.launch}.${price} ${p.hasLayout ? 'See sun on each unit' : 'See the site in 3D'}, nearby resale prices and commute times.`;
-  const facts = [['Status', esc(when) + (p.availability === 'closed' ? ` <span class="tag">Closed since ${esc(p.since)}</span>` : '')], ['Town', esc(p.town)],
+  const facts = [['Status', esc(when) + (p.availability === 'closed' ? ` <span class="tag">${esc(closedText(p))}</span> <span class="m">(checked against HDB ${esc(day(p.checked))})</span>` : '')], ['Town', esc(p.town)],
     p.classification && ['Classification', esc(p.classification)], ['Units', p.units.toLocaleString('en-SG')],
     ['Flat types', esc(p.flatTypes.join(', '))], P.address && ['Location', esc(P.address)]].filter(Boolean);
   const mrt = (P.amenities || []).filter(a => a.cat === 'mrt').sort((a, b) => a.d - b.d)[0];
@@ -56,7 +58,8 @@ function projectPage(p) {
     table(['Flat', 'Sales', 'Median', 'Lease left'], rs.map(([t, v]) => [esc(t.toLowerCase()), v.n, money(v.median), v.leaseLeft ? `${v.leaseLeft} years` : '']))}`;
   const val = Object.entries(P.value?.types || {});
   if (val.length) body += `<h2>Estimated resale value today</h2><p class="m">A typical unit on floor 10 with about ${P.value.lease} years of lease, from a model of HDB resale sales up to ${esc(P.value.asOf)}. An estimate, not a valuation.</p>${
-    table(['Flat', 'Estimate', 'Range'], val.map(([t, [e, lo, hi]]) => [esc(t.toLowerCase()), money(e), range(lo, hi)]))}`;
+    table(['Flat', 'Estimate', 'Range'], val.map(([t, [e, lo, hi]]) => [esc(t.toLowerCase()), money(e) + (roughType(P, t) ? ' <span class="tag">rough</span>' : ''), range(lo, hi)]))}${
+    val.some(([t]) => roughType(P, t)) ? `<p class="m">${ROUGH_NOTE}</p>` : ''}`;
   const C = P.commute, hubs = C?.hubs?.[C.near];
   if (hubs?.some(Boolean)) body += `<h2>Commute</h2><p class="m">Estimated door-to-station time by public transport at ${esc(C.at)}.</p>${
     table(['To', 'Minutes'], hubs.map((h, i) => h && [esc(C.hubPts[i][0]), h[0]]).filter(Boolean))}`;

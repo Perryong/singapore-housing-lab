@@ -29,7 +29,11 @@ if (!gltf) { fail(NO_LAYOUT); throw new Error(NO_LAYOUT); }
 const order = buildOrder(L, P), N = order.length, rank = new Float32Array(N);
 order.forEach((u, i) => { rank[u.id] = i; });
 $('#projTitle').textContent = `${P.name} — Assembly Drawing`;
-$('#projWhat').textContent = `${Object.keys(P.blocks).length} blocks · ${L.stacks.length} stacks · ${N.toLocaleString('en-SG')} flats, placed unit by unit`;
+// the model fills every floor of every stack, so its count differs from HDB's (floors without flats, stepped blocks)
+const rent = L.units.filter(u => u.st.type === 'RENT').length;
+$('#projWhat').textContent = `${Object.keys(P.blocks).length} blocks · ${L.stacks.length} stacks · ${N.toLocaleString('en-SG')} units modelled` +
+  `${rent ? `, incl. ${rent.toLocaleString('en-SG')} rental` : ''}${P.units ? ` · HDB lists ${P.units.toLocaleString('en-SG')} for sale` : ''}`;
+$('#projWhat').title = 'The model fills every floor of every stack; HDB\'s count leaves out floors without flats.';
 $('#projBox').textContent = `${P.name} · ${P.town}`.toUpperCase();
 document.title = `${P.name}: BTO build | BTOlab`;
 

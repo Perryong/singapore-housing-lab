@@ -1,4 +1,157 @@
 {
-  "reviewed": "2026-10-31",
-  "projects": {}
+ "reviewed": "2026-12-13",
+ "projects": {
+  "bedok-bayshore-ii-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "bedok-bayshore-i-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "yishun-chencharu-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "geylang-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "tengah-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "sembawang-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "toa-payoh-caldecott-oct-2026": {
+   "availability": "closed",
+   "since": "2026-11-11",
+   "source": "https://www.99.co/singapore/hdb/bto/nov-2026-bto (applications 4-11 Nov 2026, ballot Jan 2027, booking from Mar 2027); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings",
+   "note": "Booking from Mar 2027"
+  },
+  "berlayar-rise": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "kebun-baru-breeze": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "kebun-baru-ridge": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "lakeview-cascadia": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "sembawang-brook": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "sembawang-portico": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "woodgrove-acres": {
+   "availability": "closed",
+   "since": "2026-06-24",
+   "source": "https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/20260617-HDB-Launches-6952-Flats-Across-7-Projects-in-June-2026-BTO-Sales-Exercise/Annex-B.pdf (applications 17-24 Jun 2026); HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "kim-keat-crest": {
+   "availability": "closed",
+   "since": "2026-02-11",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "sembawang-deck": {
+   "availability": "closed",
+   "since": "2026-02-11",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "sembawang-voyage": {
+   "availability": "closed",
+   "since": "2026-02-11",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "tampines-bliss": {
+   "availability": "closed",
+   "since": "2026-02-11",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "tampines-nova": {
+   "availability": "closed",
+   "since": "2026-02-11",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/hdb-launches-9012-flats-in-february-2026-bto-and-sbf-exercises; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "berlayar-residences": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "bishan-terraces": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "chencharu-grove": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "fernvale-plains": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "mount-pleasant-crest": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "oak-ville-amk": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "ping-yi-court": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "redhill-peaks": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "teban-heights": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  },
+  "yishun-glade": {
+   "availability": "closed",
+   "since": "2025-10-22",
+   "source": "https://www.hdb.gov.sg/about-us/news-and-publications/press-releases/october-2025-bto-sales-exercise; HDB Flat Portal checked 2026-12-13: no BTO, SBF or open-booking listings"
+  }
+ }
 }

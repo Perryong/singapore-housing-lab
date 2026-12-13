@@ -201,7 +201,7 @@ Projects live outside `~/Documents`: macOS revokes access when Blender is launch
   programme. Record needs the browser to let the page capture its own tab (Chrome asks once per recording).
 - Future BTO map: zoning doesn't say public or private, so a high score means "housing land with BTO-like signs", not
   an HDB plan. It only looks at vacant land: BTOs on redeveloped school or estate land (most of the 2025–26 projects)
-  are not predicted. Building cover uses OSM bounding boxes. The backtest is small: on the 2019 plan, 6 of 76 later
+  are not predicted. Building cover uses OSM bounding boxes. The backtest is small: on the 2019 plan, 6 of 81 later
   HDB sites (blocks finished 2025–26 and our BTO projects) fell in the top 10% of parcels, against 5 for MRT distance
   alone and about 2 at random. Parcels URA amended after 2019 are left out of that run.
 - Shading is tested against simple boxes (as in the original), not the balcony detail in the GLB.

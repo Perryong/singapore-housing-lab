@@ -26,11 +26,12 @@ export function priceBlock(P, code) {
   const p = (P.prices || {})[code];
   if (!p) return code === 'RENT' ? '<div class="pricebox unit-meta">Rental flat — not for sale.</div>' : '';
   const r = (P.resaleComparables || {})[code];
+  const rs = P.resale?.summary?.[RESALE_TYPE[code]];
   return `<div class="pricebox"><div class="pr">${range(p.min, p.max)} <span>HDB launch range</span></div>
     ${p.afterGrantsFrom ? `<div class="unit-meta" title="Lowest launch price minus the illustrative Enhanced CPF Housing Grant in HDB's launch materials; your grants depend on income and eligibility">From ${money(p.afterGrantsFrom)} after grants (illustrative, max. EHG)</div>` : ''}
     <div class="unit-meta">${p.sqm} sqm incl. aircon ledge${p.internalSqm ? ` (${p.internalSqm} sqm internal)` : ''} · ${p.units.toLocaleString('en-SG')} units · ~${p.waitingMonths}${p.waitingMonthsMax ? `–${p.waitingMonthsMax}` : ''} months wait</div>
-    ${r ? `<div class="unit-meta">Resale nearby: ${range(r.min, r.max)}</div>` : ''}
-    ${P.resale?.summary?.[RESALE_TYPE[code]]?.median ? `<div class="unit-meta">Resale nearby (same type, ${radiusTxt(P.resale.radiusM)}): median ${money(P.resale.summary[RESALE_TYPE[code]].median)}</div>` : ''}</div>`;
+    ${r ? `<div class="unit-meta">HDB's resale comparison (newer flats nearby): ${range(r.min, r.max)}</div>` : ''}
+    ${rs?.median ? `<div class="unit-meta">All ${rs.n} same-type resales within ${radiusTxt(P.resale.radiusM)}, last ${P.resale.months} months${rs.leaseLeft ? `, typically ${rs.leaseLeft} years lease left` : ''}: median ${money(rs.median)}</div>` : ''}</div>`;
 }
 
 export function layoutThumb(P, base, no) {

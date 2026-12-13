@@ -21,7 +21,8 @@
    "bto": null,
    "resale": 832944,
    "radiusM": 900
-  }
+  },
+  "checked": "2026-12-13"
  },
  {
   "id": "tampines-simei-feb-2027",
@@ -44,7 +45,8 @@
    "bto": null,
    "resale": 625000,
    "radiusM": 900
-  }
+  },
+  "checked": "2026-12-13"
  },
  {
   "id": "tampines-upper-changi-feb-2027",
@@ -69,7 +71,8 @@
    "bto": null,
    "resale": 655000,
    "radiusM": 900
-  }
+  },
+  "checked": "2026-12-13"
  },
  {
   "id": "tengah-feb-2027",
@@ -94,7 +97,8 @@
    "bto": null,
    "resale": 583000,
    "radiusM": 900
-  }
+  },
+  "checked": "2026-12-13"
  },
  {
   "id": "toa-payoh-mount-pleasant-feb-2027",
@@ -118,7 +122,8 @@
    "bto": null,
    "resale": 760000,
    "radiusM": 900
-  }
+  },
+  "checked": "2026-12-13"
  },
  {
   "id": "bedok-bayshore-ii-oct-2026",
@@ -144,7 +149,11 @@
    ],
    "resale": 940000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "bedok-bayshore-i-oct-2026",
@@ -171,7 +180,11 @@
    ],
    "resale": 922500,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "yishun-chencharu-oct-2026",
@@ -199,7 +212,11 @@
    ],
    "resale": 575000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "geylang-oct-2026",
@@ -225,7 +242,11 @@
    ],
    "resale": 852500,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "tengah-oct-2026",
@@ -254,7 +275,11 @@
    ],
    "resale": 655000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "sembawang-oct-2026",
@@ -282,7 +307,11 @@
    ],
    "resale": 535000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "toa-payoh-caldecott-oct-2026",
@@ -309,7 +338,11 @@
    ],
    "resale": 975000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-11-11",
+  "note": "Booking from Mar 2027",
+  "checked": "2026-12-13"
  },
  {
   "id": "berlayar-rise",
@@ -336,7 +369,10 @@
    ],
    "resale": 936500,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "kebun-baru-breeze",
@@ -362,7 +398,10 @@
    ],
    "resale": 950000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "kebun-baru-ridge",
@@ -388,7 +427,10 @@
    ],
    "resale": 562444,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "lakeview-cascadia",
@@ -414,7 +456,10 @@
    ],
    "resale": 685000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "sembawang-brook",
@@ -443,7 +488,10 @@
    ],
    "resale": 531688,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "sembawang-portico",
@@ -471,7 +519,10 @@
    ],
    "resale": 530000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "woodgrove-acres",
@@ -499,7 +550,10 @@
    ],
    "resale": 525000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-06-24",
+  "checked": "2026-12-13"
  },
  {
   "id": "kim-keat-crest",
@@ -526,7 +580,10 @@
    ],
    "resale": 785444,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-02-11",
+  "checked": "2026-12-13"
  },
  {
   "id": "sembawang-deck",
@@ -554,7 +611,10 @@
    ],
    "resale": 530000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-02-11",
+  "checked": "2026-12-13"
  },
  {
   "id": "sembawang-voyage",
@@ -581,7 +641,10 @@
    ],
    "resale": 530000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-02-11",
+  "checked": "2026-12-13"
  },
  {
   "id": "tampines-bliss",
@@ -607,7 +670,10 @@
    ],
    "resale": 625000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-02-11",
+  "checked": "2026-12-13"
  },
  {
   "id": "tampines-nova",
@@ -633,7 +699,10 @@
    ],
    "resale": 695000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2026-02-11",
+  "checked": "2026-12-13"
  },
  {
   "id": "berlayar-residences",
@@ -660,7 +729,10 @@
    ],
    "resale": 940000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "bishan-terraces",
@@ -687,7 +759,10 @@
    ],
    "resale": 675000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "chencharu-grove",
@@ -715,7 +790,10 @@
    ],
    "resale": 535000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "fernvale-plains",
@@ -743,7 +821,10 @@
    ],
    "resale": 658000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "mount-pleasant-crest",
@@ -770,7 +851,10 @@
    ],
    "resale": 1000000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "oak-ville-amk",
@@ -797,7 +881,10 @@
    ],
    "resale": 823594,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "ping-yi-court",
@@ -826,7 +913,10 @@
    ],
    "resale": 568000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "redhill-peaks",
@@ -852,7 +942,10 @@
    ],
    "resale": 890000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "teban-heights",
@@ -881,7 +974,10 @@
    ],
    "resale": 540000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  },
  {
   "id": "yishun-glade",
@@ -907,6 +1003,9 @@
    ],
    "resale": 575000,
    "radiusM": 900
-  }
+  },
+  "availability": "closed",
+  "since": "2025-10-22",
+  "checked": "2026-12-13"
  }
 ]
