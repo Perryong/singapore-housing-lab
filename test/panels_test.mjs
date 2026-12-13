@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildLayout, windowView } from '../web/project.js';
-import { unitCardHtml, stackTable, legendHtml, card16 } from '../web/unit.js';
+import { unitCardHtml, stackTable, legendHtml, card16, layoutThumb, brochureNote } from '../web/unit.js';
 import { pickerHtml, cmpHtml } from '../web/picker.js';
 import { amenitiesHtml } from '../web/nearby.js';
 import { valueHtml } from '../web/value.js';
@@ -64,4 +64,9 @@ assert.match(resalePanelHtml(P, '4 ROOM', 'price'), /<option value="price" selec
 assert.match(resalePanelHtml({}, '4 ROOM', 'date'), /No resale data/);
 assert.match(resaleCardHtml(P.resale.blocks[0], P.resale.asOf), /id="rClose"/);
 assert.match(resaleLegendHtml(P.resale, '4 ROOM', [0, 0]), /has 3\+/);
+// floor plan: brochure date + caveat when there is one; before HDB publishes it, say when plans come
+assert.match(brochureNote(P), /From HDB's Feb 2026 sales brochure\. Plans can change before selection/);
+assert.match(layoutThumb(P, '', Object.keys(P.layouts)[0]), /Plans can change before selection/);
+assert.match(layoutThumb({ ...P, brochure: undefined }, '', 1), /come with HDB's selection brochure/);
+assert.doesNotMatch(brochureNote({ brochure: 'https://x/y.pdf' }), /From HDB/);
 console.log('ok');
