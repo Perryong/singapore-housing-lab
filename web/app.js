@@ -30,6 +30,14 @@ const hasLayout = stacks.length > 0;
 Object.assign(document.getElementById('buildLink'), { href: `build.html?p=${pid}`, hidden: !hasLayout });
 
 /* ---------- Which project is this: header + picker ---------- */
+// phones: the page links sit behind Menu; --head is the sticky header's height, for the sticky tabs under it
+const more = $('#more'), navlinks = $('#navlinks'), topbar = document.querySelector('.topbar');
+const setMenu = open => { navlinks.classList.toggle('open', open); more.setAttribute('aria-expanded', open); };
+more.addEventListener('click', () => setMenu(!navlinks.classList.contains('open')));
+navlinks.addEventListener('click', () => setMenu(false));
+document.addEventListener('click', e => { if (!topbar.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+new ResizeObserver(() => document.documentElement.style.setProperty('--head', topbar.offsetHeight + 'px')).observe(topbar);
 document.title = `${P.name} · ${BADGE[P.status](P)} · Sun study`;
 if (asked === pid) document.querySelector('link[rel=canonical]').href = `/bto/${encodeURIComponent(pid)}/`;   // the crawlable page for this project
 const entry = INDEX.find(p => p.id === pid);
@@ -639,7 +647,7 @@ function select(no, floor) {
   selFloor = floor; updateOutlines(); paint(); renderUnitCard(); renderTable(); keepPick(); setFlatUrl();
   if (rtab === 'value') renderValue(); else if (rtab === 'commute') renderCommute();   // not in renderUnitCard: that runs every frame while playing
   const phone = matchMedia('(max-width:820px)').matches;            // phones: the card sits under the 3D view, the table further down
-  (phone ? $('#unitCard') : document.querySelector(`#tbody tr[data-s="${no}"]`))?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  (phone ? $('#unitCard') : document.querySelector(`#tbody tr[data-s="${no}"]`))?.scrollIntoView({ block: phone ? 'start' : 'nearest', behavior: 'smooth' });   // phones: card top just under the sticky tabs (scroll-margin-top)
 }
 $('#unitCard').addEventListener('click', e => {
   const a = e.target.closest('button')?.dataset.a, st = stacks.find(s => s.no === selStack); if (!a || !st) return;
