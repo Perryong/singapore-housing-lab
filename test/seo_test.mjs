@@ -46,9 +46,12 @@ assert.ok(nf.includes('href="/web/"') && nf.includes('href="/bto/"') && nf.inclu
 // Nov 2026 projects: new ids only in the sitemap, old URLs 301 to them (issue 45)
 assert.ok(!/-oct-2026/.test(sitemap), 'sitemap still lists an -oct-2026 URL');
 const redirects = JSON.parse(readFileSync('vercel.json', 'utf8')).redirects;
-for (const p of INDEX.filter(p => p.id.endsWith('-nov-2026')))
+for (const p of INDEX.filter(p => p.id.endsWith('-nov-2026'))) {
   for (const d of ['bto', 'projects'])
     assert.ok(redirects.some(r => r.source === `/${d}/${p.id.replace('-nov-', '-oct-')}/:path*` && r.destination === `/${d}/${p.id}/:path*` && r.statusCode === 301), `no 301 for ${d}/${p.id}`);
+  // the old pages were linked as /bto/<id>/, which :path* doesn't match on Vercel
+  assert.ok(redirects.some(r => r.source === `/bto/${p.id.replace('-nov-', '-oct-')}/` && r.destination === `/bto/${p.id}/` && r.statusCode === 301), `no trailing-slash 301 for ${p.id}`);
+}
 
 // every page links to About and feedback (issue 46)
 for (const f of ['web/index.html', 'web/future.html', 'web/weather.html', 'web/build.html', '404.html', 'bto/index.html', `bto/${INDEX[0].id}/index.html`]) {

@@ -77,6 +77,41 @@
       "source": "/projects/yishun-chencharu-oct-2026/:path*",
       "destination": "/projects/yishun-chencharu-nov-2026/:path*",
       "statusCode": 301
+    },
+    {
+      "source": "/bto/bedok-bayshore-i-oct-2026/",
+      "destination": "/bto/bedok-bayshore-i-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/bedok-bayshore-ii-oct-2026/",
+      "destination": "/bto/bedok-bayshore-ii-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/geylang-oct-2026/",
+      "destination": "/bto/geylang-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/sembawang-oct-2026/",
+      "destination": "/bto/sembawang-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/tengah-oct-2026/",
+      "destination": "/bto/tengah-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/toa-payoh-caldecott-oct-2026/",
+      "destination": "/bto/toa-payoh-caldecott-nov-2026/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/yishun-chencharu-oct-2026/",
+      "destination": "/bto/yishun-chencharu-nov-2026/",
+      "statusCode": 301
     }
   ],
   "headers": [
