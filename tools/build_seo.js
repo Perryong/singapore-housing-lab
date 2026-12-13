@@ -27,7 +27,7 @@ const page = (title, desc, path, body, ld, img = '/web/og.jpg') => `<!doctype ht
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : ''}<style>${CSS}</style></head>
-<body><nav class="m"><a href="/bto/">All BTO projects</a> · <a href="/web/">Open BTOlab</a></nav>
+<body><nav class="m"><a href="/bto/">All BTO projects</a> · <a href="/web/">Open BTOlab</a> · <a href="/web/about.html">About</a> · <a href="/web/about.html#feedback">Feedback</a></nav>
 ${body}
 <p class="m">Independent project using public data; not affiliated with HDB. Estimates are not valuations. Check HDB's own documents before you apply.</p></body></html>
 `;
@@ -81,7 +81,7 @@ writeFileSync(join(ROOT, 'bto/index.html'), page('Singapore HDB BTO projects: su
     `<li><a href="/bto/${encodeURIComponent(p.id)}/">${esc(p.name)}</a> · ${esc(p.town)} · ${p.units.toLocaleString('en-SG')} units</li>`).join('')}</ul>`).join('')}`));
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/web/', '/web/weather.html', '/web/future.html', '/bto/', ...INDEX.map(p => `/bto/${p.id}/`)].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+${['/web/', '/web/weather.html', '/web/future.html', '/web/about.html', '/bto/', ...INDEX.map(p => `/bto/${p.id}/`)].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
