@@ -48,7 +48,8 @@ with sync_playwright() as p:
 
     # an old Nov 2026 link (published as -oct-2026) opens the renamed project and fixes the address (issue 45)
     pg = b.new_page(); pg.goto(root + '?p=geylang-oct-2026')
-    pg.wait_for_function("location.search.includes('geylang-nov-2026')", timeout=60000)
+    try: pg.wait_for_function("location.search.includes('geylang-nov-2026')", timeout=60000)
+    except Exception: raise AssertionError((pg.url, pg.text_content('#loading')))
     assert pg.is_hidden('#pickMsg'), 'old link showed "project not found"'
     pg.close()
 
