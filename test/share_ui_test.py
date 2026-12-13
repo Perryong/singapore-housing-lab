@@ -7,7 +7,7 @@ except ImportError:
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(Quiet, directory='.'))
+srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Quiet, directory='.'))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 root = f'http://127.0.0.1:{srv.server_address[1]}/web/'
 q = lambda page, k: page.evaluate(f'new URLSearchParams(location.search).get("{k}")')
@@ -44,5 +44,17 @@ with sync_playwright() as p:
     assert not page.is_visible('#pickMsg')
 
     assert not errors, errors
+    page.close()   # stop its 3D rendering: on a 2-core CI runner it starves the pages below
+
+    # a failed load says so, with a retry link, instead of "Loading model…" forever (issue 47)
+    for pat, text in [('**/projects/index.json', "Couldn't load the list of projects"), ('**/kim-keat-crest/project.json', "Couldn't load this project's data"),
+                      ('**/kim-keat-crest/model.glb', "Couldn't load the 3D model")]:
+        pg = b.new_page(); pg.route(pat, lambda r: r.abort())
+        pg.goto(root + '?p=kim-keat-crest')
+        try: pg.wait_for_selector('#loading[role=alert]', timeout=60000)
+        except Exception: raise AssertionError((pat, pg.url, pg.text_content('#loading')))
+        msg = pg.text_content('#loading')
+        assert text in msg and 'Try again' in msg, (pat, msg)
+        pg.close()
     b.close()
 print('ok')

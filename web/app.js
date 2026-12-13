@@ -19,12 +19,19 @@ import { makeQueue, fetchFeed, computeWeather, heightGrid, liveValues, skyDim, m
 import { openPlan3d } from './plan3d.js';
 
 const $ = s => document.querySelector(s);
-const INDEX = await fetch('../projects/index.json', { cache: 'no-cache' }).then(r => r.json());
+// a load that fails says so on the stage, with a way to retry, instead of "Loading model…" forever
+function fail(msg) {
+  const el = $('#loading'); el.style.pointerEvents = 'auto'; el.setAttribute('role', 'alert');
+  el.innerHTML = `<p>${msg} <a href="${location.href.replace(/"/g, '%22')}">Try again</a></p>`;
+  throw new Error(msg);
+}
+const getJson = url => fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const INDEX = await getJson('../projects/index.json').catch(() => fail("Couldn't load the list of projects. Check your connection."));
 const asked = new URLSearchParams(location.search).get('p');
 // no project in the URL: open the newest launched project with a model, and show the picker
 const pid = INDEX.some(p => p.id === asked) ? asked : (INDEX.find(p => p.status === 'launched' && p.hasLayout) || INDEX[0]).id;
 const base = `../projects/${encodeURIComponent(pid)}/`;
-const P = await fetch(base + 'project.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`No project "${pid}"`); return r.json(); });
+const P = await getJson(base + 'project.json').catch(() => fail("Couldn't load this project's data. Check your connection."));
 const L = buildLayout(P), { stacks, units, FH } = L, site = P.site;
 const hasLayout = stacks.length > 0;
 Object.assign(document.getElementById('buildLink'), { href: `build.html?p=${pid}`, hidden: !hasLayout });
@@ -130,7 +137,7 @@ const modelLoaded = new GLTFLoader().loadAsync(base + 'model.glb').then(gltf => 
     }
   });
   model = gltf.scene; scene.add(model); $('#loading').remove(); paint();
-}).catch(() => { $('#loading').textContent = `Missing ${base}model.glb, run: node tools/build.js projects/${pid}`; });
+}).catch(e => { console.error(`${base}model.glb:`, e, `(build it with: node tools/build.js projects/${pid})`); try { fail("Couldn't load the 3D model. Check your connection."); } catch {} });
 
 /* ---------- Labels, compass, sun path, selection ---------- */
 const blockLabels = new THREE.Group(), stackLabels = new THREE.Group(), compass = new THREE.Group();
@@ -374,8 +381,8 @@ const RS = P.resale;
 let rType = RS ? defaultType(RS) : null, rSort = 'date';
 const surroundGroup = buildSurround(P.surround, skipForOsm3d(P)); surroundGroup.add(buildHostRings(P)); scene.add(surroundGroup);
 // OSM2World roads, buildings and roofs near the site (tools/build_osm3d.py), fetched after model.glb so it never slows
-// the project's own model down; the page works without it
-if (P.osm3d) modelLoaded.then(() => new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'))
+// the project's own model down. The page works without it; it's ~1.7 MB, so a phone in data-saver mode skips it
+if (P.osm3d && !navigator.connection?.saveData) modelLoaded.then(() => new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/'))
   .loadAsync(base + 'osm3d.glb').then(g => { g.scene.traverse(o => { if (o.isMesh) o.receiveShadow = true; }); surroundGroup.add(g.scene); window.__osm3dAt = performance.now(); }).catch(() => {}));
 { // compact swatches for the feature kinds actually drawn; nothing is added when there are none
   const SW = { school: 'School', campus: 'School', cc: 'Community club', library: 'Library', hawker: 'Hawker', health: 'Health', park: 'Park' };
