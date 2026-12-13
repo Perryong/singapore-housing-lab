@@ -7,6 +7,76 @@
       "source": "/",
       "destination": "/web/",
       "permanent": false
+    },
+    {
+      "source": "/bto/bedok-bayshore-i-oct-2026/:path*",
+      "destination": "/bto/bedok-bayshore-i-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/bedok-bayshore-i-oct-2026/:path*",
+      "destination": "/projects/bedok-bayshore-i-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/bedok-bayshore-ii-oct-2026/:path*",
+      "destination": "/bto/bedok-bayshore-ii-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/bedok-bayshore-ii-oct-2026/:path*",
+      "destination": "/projects/bedok-bayshore-ii-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/geylang-oct-2026/:path*",
+      "destination": "/bto/geylang-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/geylang-oct-2026/:path*",
+      "destination": "/projects/geylang-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/sembawang-oct-2026/:path*",
+      "destination": "/bto/sembawang-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/sembawang-oct-2026/:path*",
+      "destination": "/projects/sembawang-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/tengah-oct-2026/:path*",
+      "destination": "/bto/tengah-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/tengah-oct-2026/:path*",
+      "destination": "/projects/tengah-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/toa-payoh-caldecott-oct-2026/:path*",
+      "destination": "/bto/toa-payoh-caldecott-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/toa-payoh-caldecott-oct-2026/:path*",
+      "destination": "/projects/toa-payoh-caldecott-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/bto/yishun-chencharu-oct-2026/:path*",
+      "destination": "/bto/yishun-chencharu-nov-2026/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/yishun-chencharu-oct-2026/:path*",
+      "destination": "/projects/yishun-chencharu-nov-2026/:path*",
+      "statusCode": 301
     }
   ],
   "headers": [

@@ -170,7 +170,7 @@ with sync_playwright() as p:
     down.close()
 
     # a site with no layout: effects and readout, no unit colours
-    site = open_page(b, slug='tengah-oct-2026', ready=False, pin_only=True)
+    site = open_page(b, slug='tengah-nov-2026', ready=False, pin_only=True)
     site.click('[data-wl=rain]')
     assert fx(site)['rain'] and site.evaluate('__wxView.mode()') == 'now'
     assert site.is_hidden('#modes .mode[data-m=rain]')

@@ -77,7 +77,7 @@ with sync_playwright() as p:
         if pin_only: page.route('**/projects/*/project.json', strip_layout)
         page.goto(u, wait_until='domcontentloaded', timeout=90000)
         page.wait_for_selector('#loading', state='detached', timeout=90000)
-    for slug, off in (('kim-keat-crest', '#modes .mode[data-m=resale]'), ('tengah-oct-2026', '#resaleOff')):
+    for slug, off in (('kim-keat-crest', '#modes .mode[data-m=resale]'), ('tengah-nov-2026', '#resaleOff')):
         visit(url.replace('kim-keat-crest', slug), pin_only=slug != 'kim-keat-crest')
         assert page.is_visible('#buildLink') == (slug == 'kim-keat-crest'), slug              # pin only: no layout to build
         before = page.evaluate('__cam()')

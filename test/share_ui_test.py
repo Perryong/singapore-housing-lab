@@ -46,6 +46,13 @@ with sync_playwright() as p:
     assert not errors, errors
     page.close()   # stop its 3D rendering: on a 2-core CI runner it starves the pages below
 
+    # an old Nov 2026 link (published as -oct-2026) opens the renamed project and fixes the address (issue 45)
+    pg = b.new_page(); pg.goto(root + '?p=geylang-oct-2026')
+    try: pg.wait_for_function("location.search.includes('geylang-nov-2026')", timeout=60000)
+    except Exception: raise AssertionError((pg.url, pg.text_content('#loading')))
+    assert pg.is_hidden('#pickMsg'), 'old link showed "project not found"'
+    pg.close()
+
     # a failed load says so, with a retry link, instead of "Loading model…" forever (issue 47)
     for pat, text in [('**/projects/index.json', "Couldn't load the list of projects"), ('**/kim-keat-crest/project.json', "Couldn't load this project's data"),
                       ('**/kim-keat-crest/model.glb', "Couldn't load the 3D model")]:

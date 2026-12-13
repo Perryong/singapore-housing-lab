@@ -6,7 +6,7 @@ import { esc } from './format.js';
 import { TOTAL, STAGES, stages, buildOrder, stateAt, timelineHtml, activeCardHtml, structureHtml, logLines, titleBlockHtml, pickMime, revealStep } from './build.js';
 
 const $ = s => document.querySelector(s);
-const pid = new URLSearchParams(location.search).get('p') || '';
+const pid = (new URLSearchParams(location.search).get('p') || '').replace(/-oct-2026$/, '-nov-2026');   // old Nov 2026 links (issue 45)
 const NO_LAYOUT = "This project's blocks aren't released yet";
 const S = stages();
 window.__build = { ready: false, t: 0, step: 0, msg: '' };
