@@ -1,5 +1,12 @@
 // Value tab helpers (pure; no three.js).
 import { money, range, esc, pad } from './format.js';
+import { RESALE_TYPE } from './resale.js';
+
+// HDB's launch annex lists young resale flats nearby for each flat type it could compare. None for this type means
+// no similar flats sold nearby (e.g. 2-rooms in mature towns): the model extrapolates from bigger flats and runs high
+export const rough = (P, code) => Object.keys(P.resaleComparables || {}).length > 0 && !P.resaleComparables[code];
+export const roughType = (P, t) => { const cs = Object.keys(P.prices || {}).filter(c => RESALE_TYPE[c] === t); return cs.length > 0 && cs.every(c => rough(P, c)); };
+export const ROUGH_NOTE = 'Rough: HDB found no young resale flats of this type nearby to compare with, so the model extrapolates from bigger flats and may be too high.';
 
 // estimate vs HDB's launch range for the flat type
 export function gapText(est, lo, hi) {
@@ -33,14 +40,15 @@ export function valueHtml(P, stacks, selStack, selFloor) {
     card = `<div class="unit"><div class="unit-no">#${pad(f)}-${pad(st.no)}</div>
       <div class="vest">${k(est)}</div><div class="unit-meta">Range ${k(lo)}–${k(hi)} · a flat like this, resold today with ~${V.lease} years of lease left</div>
       ${pr ? `<div class="btovs">${gapText(est, pr.min, pr.max)} (BTO ${range(pr.min, pr.max)})</div>` : ''}
+      ${rough(P, st.type) ? `<p class="unit-meta caveat">${ROUGH_NOTE}</p>` : ''}
       <div class="lbl">What drives it</div>${driverBars({ ...V.drivers[st.no], floor: est - ref[0] })}
       ${/Plus|Prime/.test(P.classification || '') ? `<p class="unit-meta caveat">HDB ${esc(P.classification)} flats have a 10-year minimum occupation period and a subsidy clawback on resale; this estimate ignores both.</p>` : ''}</div>`;
   }
   const rows = Object.entries(V.byStack).map(([no, f]) => { const v = Object.values(f).map(x => x[0]), s = stacks.find(x => String(x.no) === no);
     return [no, s, Math.min(...v), Math.max(...v)]; }).sort((a, b) => b[3] - a[3]);
   const table = rows.length ? `<div class="lbl">Every stack · lowest to top floor</div><table class="rtable vtable"><thead><tr><th>Stack</th><th>Blk</th><th>Type</th><th>Estimate</th></tr></thead><tbody>${rows.map(([no, s, a, b]) =>
-    `<tr data-s="${no}" class="${String(selStack) === no ? 'on' : ''}"><td>${no}</td><td>${esc(s?.blk || '')}</td><td>${esc(s?.type || '')}</td><td>${k(a)}–${k(b)}</td></tr>`).join('')}</tbody></table>`
+    `<tr data-s="${no}" class="${String(selStack) === no ? 'on' : ''}"><td>${no}</td><td>${esc(s?.blk || '')}</td><td>${esc(s?.type || '')}</td><td>${k(a)}–${k(b)}${s && rough(P, s.type) ? ' <span class="tag no" title="' + ROUGH_NOTE + '">rough</span>' : ''}</td></tr>`).join('')}</tbody></table>`
     : `<div class="lbl">Typical unit at this site (floor 10)</div><table class="rtable"><tbody>${Object.entries(V.types).map(([t, [e, lo, hi]]) =>
-      `<tr><td>${esc(t.toLowerCase())}</td><td>${k(e)}</td><td class="unit-meta">${k(lo)}–${k(hi)}</td></tr>`).join('')}</tbody></table>`;
+      `<tr><td>${esc(t.toLowerCase())}</td><td>${k(e)}${roughType(P, t) ? ' <span class="tag no" title="' + ROUGH_NOTE + '">rough</span>' : ''}</td><td class="unit-meta">${k(lo)}–${k(hi)}</td></tr>`).join('')}</tbody></table>`;
   return `<h2><button class="fold" aria-expanded="true">Estimated resale value</button></h2>${card || (rows.length ? '<p class="unit-meta">Pick a unit on the model or in the table to see its estimate.</p>' : '')}${table}${foot}`;
 }

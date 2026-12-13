@@ -21,9 +21,15 @@ assert.throws(() => applyListingStatus(list(), { projects: { a: { ...closed, sou
 assert.equal(staleWarning({ reviewed: '2026-10-31' }, new Date('2026-12-30')), null);        // day 60
 assert.match(staleWarning({ reviewed: '2026-10-31' }, new Date('2026-12-31')), /last reviewed 2026-10-31/);
 
+assert.equal(L[0].checked, undefined);                                   // no reviewed date in this status
+const N = applyListingStatus(list(), { reviewed: '2026-12-13', projects: { b: { ...closed, note: 'Booking from Mar 2027' } } });
+assert.equal(N[1].note, 'Booking from Mar 2027'); assert.equal(N[0].checked, '2026-12-13');
+assert.match(pickerHtml(N, 'a'), />Applications closed · Booking from Mar 2027</);
+assert.match(pickerHtml(N, 'a'), /Sales status checked against HDB on 13 Dec 2026/);
+
 const html = pickerHtml(L, 'a');
-assert.equal(html.match(/>Closed</g).length, 1);
-assert.match(html, /title="Closed since 2026-11-06"/);
+assert.equal(html.match(/>Applications closed</g).length, 1);
+assert.match(html, /title="Applications closed 6 Nov 2026"/);
 assert.match(html, /href="\?p=b"/);                                      // still browsable
 assert.match(html, /<section class="group"><h3>Jun 2026 BTO launch<\/h3>/);                  // stays in its launch group
 

@@ -11,7 +11,7 @@ import { ACAT, shown, amenitiesHtml } from './nearby.js';
 import { valueHtml } from './value.js';
 import { commuteHtml, reachHtml } from './commute.js';
 import { API, fetchArrivals, liveLine } from './live.js';
-import { BADGE, pickerHtml } from './picker.js';
+import { BADGE, pickerHtml, closedText } from './picker.js';
 import { kindColour, skipForOsm3d } from './surround.js';
 import { card16, face8, RAMP_PM, RAMP_AM, FACE, SHADE_BY, unitCardHtml, stackTable, legendHtml } from './unit.js';
 import { col, mkRamp, skyColor, makeLabel, pinSprite, addMapTiles, addSitePlan, buildSurround, buildHostRings, makeMoon, makeWeatherFx } from './scene.js';
@@ -32,7 +32,8 @@ Object.assign(document.getElementById('buildLink'), { href: `build.html?p=${pid}
 /* ---------- Which project is this: header + picker ---------- */
 document.title = `${P.name} · ${BADGE[P.status](P)} · Sun study`;
 if (asked === pid) document.querySelector('link[rel=canonical]').href = `/bto/${encodeURIComponent(pid)}/`;   // the crawlable page for this project
-$('#badge').textContent = BADGE[P.status](P) + (INDEX.find(p => p.id === pid)?.availability === 'closed' ? ' · Closed' : ''); $('#badge').className = 'badge ' + P.status;
+const entry = INDEX.find(p => p.id === pid);
+$('#badge').textContent = BADGE[P.status](P) + (entry?.availability === 'closed' ? ' · Closed' : ''); $('#badge').title = entry?.availability === 'closed' ? closedText(entry) : ''; $('#badge').className = 'badge ' + P.status;
 $('#projName').textContent = P.name;
 $('#projMeta').textContent = [P.town, P.classification && `${P.classification}`, P.units && `${P.units.toLocaleString('en-SG')} units`].filter(Boolean).join(' · ');
 $('#name').textContent = P.name; $('#tagline').textContent = P.tagline || ''; $('#notes').textContent = P.notes || '';

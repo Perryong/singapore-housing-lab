@@ -44,7 +44,7 @@ with sync_playwright() as p:
     page = open_page(b)
     page.wait_for_function('window.__future && __future.ready', timeout=20000)
     assert layers(page) == 3 and not page.errors, (layers(page), page.errors)
-    assert 'Backtest on the 2019 plan: 50% of 80' in page.inner_text('#note')
+    assert 'of 80 later HDB sites (blocks finished 2025–26 and BTO projects since Oct 2025), 40 (50%) fell' in page.inner_text('#note')
     page.locator('path.parcel').first.click(force=True)
     assert page.is_visible('#card') and 'An estimate from URA zoning, not an HDB announcement.' in page.inner_text('#card')
     page.click('#rail button:has-text("≤ 5 years")')
