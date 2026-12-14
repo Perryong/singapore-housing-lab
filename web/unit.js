@@ -34,14 +34,19 @@ export function priceBlock(P, code) {
     ${rs?.median ? `<div class="unit-meta">All ${rs.n} same-type resales within ${radiusTxt(P.resale.radiusM)}, last ${P.resale.months} months${rs.leaseLeft ? `, typically ${rs.leaseLeft} years lease left` : ''}: median ${money(rs.median)}</div>` : ''}</div>`;
 }
 
+// which sales exercise the brochure is from, read off its URL (…/26JUNBTO_pdf_selection/…)
+export function brochureNote(P) {
+  const m = /\/(\d\d)([A-Z]{3})BTO_/.exec(P.brochure);
+  return `<div class="unit-meta">${m ? `From HDB's ${m[2][0] + m[2].slice(1).toLowerCase()} 20${m[1]} sales brochure. ` : ''}Plans can change before selection.</div>`;
+}
+
 export function layoutThumb(P, base, no) {
   const l = (P.layouts || {})[String(no)];
-  if (!l) return P.brochure
-    ? `<a class="layout-src big" href="${esc(P.brochure)}" target="_blank" rel="noopener">Floor plan not extracted for this stack · open HDB brochure ↗</a>`
-    : '<div class="layout-thumb none">Floor plan not available</div>';
+  if (!P.brochure) return '<div class="layout-thumb none">Floor plans come with HDB\'s selection brochure, usually about two weeks before booking</div>';
+  if (!l) return `<a class="layout-src big" href="${esc(P.brochure)}" target="_blank" rel="noopener">Floor plan not extracted for this stack · open HDB brochure ↗</a>${brochureNote(P)}`;
   // where the crop image is missing, the link to HDB's brochure page becomes the main button
-  const src = P.brochure ? `<a class="layout-src" href="${esc(P.brochure)}#page=${l.page}" target="_blank" rel="noopener">View floor plan in HDB brochure, p. ${l.page} ↗</a>` : '';
-  return `<button class="layout-thumb" data-a="layout" aria-label="Open floor plan"><img src="${base + l.typical}" alt="Floor plan, stack ${pad(no)}" onerror="const b=this.parentElement;b.nextElementSibling?.classList.add('big');b.remove()"><span>Floor plan · tap to enlarge</span></button>${src}`;
+  const src = `<a class="layout-src" href="${esc(P.brochure)}#page=${l.page}" target="_blank" rel="noopener">View floor plan in HDB brochure, p. ${l.page} ↗</a>`;
+  return `<button class="layout-thumb" data-a="layout" aria-label="Open floor plan"><img src="${base + l.typical}" alt="Floor plan, stack ${pad(no)}" onerror="const b=this.parentElement;b.nextElementSibling?.classList.add('big');b.remove()"><span>Floor plan · tap to enlarge</span></button>${src}${brochureNote(P)}`;
 }
 
 export const SHADE_BY = { hdb: 'a neighbouring HDB block', bto: 'a neighbouring BTO block', bldg: 'a nearby building', school: 'a nearby school', cc: 'a nearby community club', library: 'a nearby library',
