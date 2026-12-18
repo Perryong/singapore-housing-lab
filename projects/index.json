@@ -19,7 +19,7 @@
   "cmp": {
    "type": "4 ROOM",
    "bto": null,
-   "resale": 832944,
+   "resale": 832888,
    "radiusM": 900
   },
   "checked": "2026-12-13"
@@ -95,7 +95,7 @@
   "cmp": {
    "type": "4 ROOM",
    "bto": null,
-   "resale": 583000,
+   "resale": 584000,
    "radiusM": 900
   },
   "checked": "2026-12-13"
@@ -178,7 +178,7 @@
     580000,
     758000
    ],
-   "resale": 922500,
+   "resale": 925000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -240,7 +240,7 @@
     545000,
     726000
    ],
-   "resale": 852500,
+   "resale": 850000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -367,7 +367,7 @@
     592000,
     810000
    ],
-   "resale": 936500,
+   "resale": 935000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -425,7 +425,7 @@
     543000,
     693000
    ],
-   "resale": 562444,
+   "resale": 564888,
    "radiusM": 900
   },
   "availability": "closed",
@@ -486,7 +486,7 @@
     302000,
     428000
    ],
-   "resale": 531688,
+   "resale": 533344,
    "radiusM": 900
   },
   "availability": "closed",
@@ -517,7 +517,7 @@
     320000,
     437000
    ],
-   "resale": 530000,
+   "resale": 530500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -578,7 +578,7 @@
     455000,
     624000
    ],
-   "resale": 785444,
+   "resale": 788888,
    "radiusM": 900
   },
   "availability": "closed",
@@ -609,7 +609,7 @@
     338000,
     426000
    ],
-   "resale": 530000,
+   "resale": 530500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -788,7 +788,7 @@
     358000,
     439000
    ],
-   "resale": 535000,
+   "resale": 536500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -879,7 +879,7 @@
     514000,
     650000
    ],
-   "resale": 823594,
+   "resale": 822094,
    "radiusM": 900
   },
   "availability": "closed",
@@ -911,7 +911,7 @@
     498000,
     624000
    ],
-   "resale": 568000,
+   "resale": 570000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -940,7 +940,7 @@
     541000,
     778000
    ],
-   "resale": 890000,
+   "resale": 891500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -972,7 +972,7 @@
     397000,
     539000
    ],
-   "resale": 540000,
+   "resale": 544000,
    "radiusM": 900
   },
   "availability": "closed",
