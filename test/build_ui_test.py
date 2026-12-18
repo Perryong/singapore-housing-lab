@@ -134,7 +134,10 @@ with sync_playwright() as p:
     seek(page, 10)
     assert page.evaluate('__build.step') > 0
     page.set_viewport_size({'width': 844, 'height': 390})                     # turned sideways: the canvas follows its view
-    page.wait_for_timeout(400)
+    try:                                                                         # CI runners can take seconds to resize
+        page.wait_for_function('''(() => { const v = document.querySelector('#view').getBoundingClientRect(), c = document.querySelector('#view canvas').getBoundingClientRect();
+            return Math.abs(v.width - c.width) < 2 && Math.abs(v.height - c.height) < 2; })()''', timeout=10000)
+    except Exception: pass                                                       # the assert below reports the sizes
     vb, cv = page.locator('#view').bounding_box(), page.locator('#view canvas').bounding_box()
     assert abs(vb['width'] - cv['width']) < 2 and abs(vb['height'] - cv['height']) < 2, (vb, cv)
     assert not page.errors, page.errors
