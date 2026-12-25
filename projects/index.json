@@ -19,7 +19,7 @@
   "cmp": {
    "type": "4 ROOM",
    "bto": null,
-   "resale": 832888,
+   "resale": 830000,
    "radiusM": 900
   },
   "checked": "2026-12-13"
@@ -69,7 +69,7 @@
   "cmp": {
    "type": "4 ROOM",
    "bto": null,
-   "resale": 655000,
+   "resale": 652500,
    "radiusM": 900
   },
   "checked": "2026-12-13"
@@ -95,7 +95,7 @@
   "cmp": {
    "type": "4 ROOM",
    "bto": null,
-   "resale": 584000,
+   "resale": 583000,
    "radiusM": 900
   },
   "checked": "2026-12-13"
@@ -273,7 +273,7 @@
     339000,
     445000
    ],
-   "resale": 655000,
+   "resale": 655500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -425,7 +425,7 @@
     543000,
     693000
    ],
-   "resale": 564888,
+   "resale": 566444,
    "radiusM": 900
   },
   "availability": "closed",
@@ -454,7 +454,7 @@
     534000,
     742000
    ],
-   "resale": 685000,
+   "resale": 670000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -517,7 +517,7 @@
     320000,
     437000
    ],
-   "resale": 530500,
+   "resale": 530000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -548,7 +548,7 @@
     353000,
     437000
    ],
-   "resale": 525000,
+   "resale": 523500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -609,7 +609,7 @@
     338000,
     426000
    ],
-   "resale": 530500,
+   "resale": 530000,
    "radiusM": 900
   },
   "availability": "closed",
@@ -697,7 +697,7 @@
     459000,
     602000
    ],
-   "resale": 695000,
+   "resale": 696900,
    "radiusM": 900
   },
   "availability": "closed",
@@ -849,7 +849,7 @@
     558000,
     787000
    ],
-   "resale": 1000000,
+   "resale": 1002500,
    "radiusM": 900
   },
   "availability": "closed",
@@ -879,7 +879,7 @@
     514000,
     650000
    ],
-   "resale": 822094,
+   "resale": 823594,
    "radiusM": 900
   },
   "availability": "closed",
@@ -940,7 +940,7 @@
     541000,
     778000
    ],
-   "resale": 891500,
+   "resale": 890000,
    "radiusM": 900
   },
   "availability": "closed",
