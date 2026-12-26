@@ -121,6 +121,8 @@ web/                         the app (no build step): open /web/ or /web/?p=<id>
 blender/build_model.py       layout.json -> study model GLB (unit bodies carry a _UNIT attribute for colouring)
 tools/                       derive, build, trace_siteplan, find_scalebar, grid_tiles, fetch_context,
                              make_bto_project, make_upcoming, make_index
+chat/                        chatbot tools and agent (#26, not on the site yet); python3 -m chat.graph "question" [project-slug]
+supabase/schema.sql          the chatbot's tables and keyword search; fill them with node tools/supabase_seed.mjs
 test/sun.test.js             ported logic must reproduce the original Thomson Reserve table (kept out of the catalogue)
 ```
 

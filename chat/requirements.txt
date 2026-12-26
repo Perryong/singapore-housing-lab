@@ -1,0 +1,2 @@
+langchain>=1.7,<2
+langchain-deepseek>=1.2,<2
