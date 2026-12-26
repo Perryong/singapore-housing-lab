@@ -99,7 +99,8 @@ The full table is in `eval.json`.
 ## Limits
 
 - A BTO unit has no sales history of its own. The model prices a similar resale flat in the same place, valued as if
-  it were sold today with a full lease. It is not a forecast of the price after the 5-year minimum occupation period.
+  it were sold today with a full lease. It is not a forecast of the price after the minimum occupation
+  period (5 years for Standard flats, 10 for Plus and Prime).
 - Missing features: the view, noise, renovation and exact orientation. The town median of these is absorbed into the town feature.
 - Towns with no resale history (for example Tengah) borrow the nearest town that has sales (`tools/train_value.py`).
 
