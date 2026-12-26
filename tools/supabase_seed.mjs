@@ -54,6 +54,17 @@ export function chunkText(text, max = 1200) {
   return out;
 }
 
+// annex pages are mostly tables: keep whole lines and their spacing, or the figures slide under the wrong column
+export function chunkLayout(text, max = 2400) {
+  const out = []; let cur = '';
+  for (const line of text.split('\n').map(l => l.trimEnd()).filter(Boolean)) {
+    if (cur && cur.length + line.length + 1 > max) { out.push(cur); cur = ''; }
+    cur = cur ? cur + '\n' + line : line;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
 // markdown -> chunks per heading section, so each chunk can cite its section
 export function chunkMarkdown(md, max) {
   const out = []; let section = '', buf = [];
@@ -94,18 +105,26 @@ export function collect() {
     add({ kind: 'app', source: f, source_url: null, title: { 'README.md': 'BTOlab README', 'docs/help.md': 'BTOlab help' }[f] ?? `BTOlab ${f}`, fetched: day(f) },
       chunkMarkdown(readFileSync(root + f, 'utf8')));
 
+  // HDB pages saved by hand: "# title", then "Source: <where it came from>", then the text
+  const policy = root + 'reference/hdb/policy/';
+  for (const n of existsSync(policy) ? readdirSync(policy).filter(n => n.endsWith('.md')) : []) {
+    const md = readFileSync(policy + n, 'utf8'), f = `reference/hdb/policy/${n}`;
+    add({ kind: 'hdb', source: f, source_url: md.match(/^Source:\s*(https:\S+)/m)?.[1] ?? null, title: md.match(/^# (.+)/m)[1], fetched: day(f) },
+      chunkText(md).map(text => ({ text })));
+  }
+
   const pdfs = [
     ...readdirSync(root + 'reference/hdb').filter(n => /annex.*\.pdf$/i.test(n)).map(n =>
-      ({ f: `reference/hdb/${n}`, title: `HDB sales exercise annex (${n.replace(/\.pdf$/i, '')})`, url: null })),
+      ({ f: `reference/hdb/${n}`, title: `HDB sales exercise annex (${n.replace(/\.pdf$/i, '')})`, url: null, tables: true })),
     ...readdirSync(root + 'reference/hdb/brochures').filter(n => n.endsWith('.pdf')).map(n => {
       const slug = n.replace(/\.pdf$/, ''), p = byId[slug];
       return { f: `reference/hdb/brochures/${n}`, title: `${p?.name ?? slug} sales brochure (HDB)`, url: p?.data.brochure ?? null };
     }),
   ];
-  for (const { f, title, url } of pdfs) {
-    const pages = execFileSync('pdftotext', [root + f, '-'], { maxBuffer: 64 << 20 }).toString().split('\f');
+  for (const { f, title, url, tables } of pdfs) {
+    const pages = execFileSync('pdftotext', [...(tables ? ['-layout'] : []), root + f, '-'], { maxBuffer: 64 << 20 }).toString().split('\f');
     add({ kind: 'hdb', source: f, source_url: url, title, fetched: day(f) },
-      pages.flatMap((t, i) => chunkText(t).filter(c => !isDrawing(c)).map(text => ({ page: i + 1, text }))));
+      pages.flatMap((t, i) => (tables ? chunkLayout(t) : chunkText(t)).filter(c => !isDrawing(c)).map(text => ({ page: i + 1, text }))));
   }
   return { projects, chunks };
 }

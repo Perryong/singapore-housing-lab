@@ -29,7 +29,7 @@ def fake_rest(path, params=None, body=None):
 
 with patch.object(T, 'rest', fake_rest):
     # search: page and date come through for the citation, the repo path doesn't, and an empty result says so
-    assert T.search_hdb_docs('income ceiling') == [{'title': 'Annex C', 'page': 2, 'text': 'Income ceiling $14,000', 'fetched': '2026-10-02'}]
+    assert T.search_hdb_docs('income ceiling') == [{'text': 'Income ceiling $14,000', 'cite': 'Annex C, p. 2, saved 2026-10-02'}]
     assert calls[-1] == ('rpc/search_chunks', None, {'query': 'income ceiling', 'kind': 'hdb', 'k': 6})
     assert T.search_app_docs('zzz') == 'No match in the saved documents.' and calls[-1][2]['kind'] == 'app'
 
@@ -41,15 +41,18 @@ with patch.object(T, 'rest', fake_rest):
     every = list(T.Field.__args__)
     assert set(every) == set(T.FIELDS)
     p = T.get_project(SLUG, every)
+    assert p['cite'].endswith(f'data updated 2026-12-25, {T.SITE}/web/?p={SLUG}')
     sun = p['sun']['stacks']
     assert [sum(s['afternoon'].values()) for s in sun] == sorted(sum(s['afternoon'].values()) for s in sun)
     assert len(sun) == len(json.loads((ROOT / f'projects/{SLUG}/project.json').read_text())['stacks'])
     assert any('not for sale' in s['type'] for s in sun)          # rental stacks must not read as flats to buy
     assert set(p['commute']['to']) >= {'Raffles Place', 'Changi Airport'}
     assert 'no floor plans' in p['floor_plans']                   # Nov 2026 brochures aren't out (#42)
-    assert all(len(v) <= 3 for v in p['amenities'].values())
+    assert 'straight-line' in p['amenities'].pop('meaning') and all(len(v) <= 3 for v in p['amenities'].values())
+    assert p['overview']['subsidyRecovery'].endswith('% of the resale price')
     assert p['overview']['minimumOccupationYears'] == (10 if ROW['classification'] in ('Plus', 'Prime') else 5)
     assert all(v['earliestSaleYear'] > 2030 for v in p['prices'].values())
+    assert set(p['value']['earliestSaleYear'].values()) == {v['earliestSaleYear'] for v in p['prices'].values()}
     no = next(s['stack'] for s in sun if s['type'] == '4-room')
     one = T.get_project(SLUG, ['sun', 'value'], stack=no)
     assert len(one['sun']['stacks']) == 1 and all(v['low'] <= v['estimate'] <= v['high'] for v in one['value']['byFloor'].values())
@@ -98,4 +101,10 @@ with patch.object(T, 'rest', fake_rest):
         raise AssertionError('no cap on model calls')
     except GraphRecursionError:
         pass
+
+from chat.eval import parse  # noqa: E402
+assert parse('```json\n{"correct": true, "grounded": true, "why": "ok"}\n```')['ok']
+for bad in ('{"correct": true, "grounded": false}', '{"correct": "true", "grounded": "true"}', '{"correct": true}', 'looks right', ''):
+    assert not parse(bad)['ok'], bad                              # only a clear pass counts
+assert all(r['q'] and r['expect'] for r in json.loads((ROOT / 'chat/eval.json').read_text()))
 print('chat agent ok')
