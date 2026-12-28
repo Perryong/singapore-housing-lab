@@ -18,7 +18,7 @@ jobs:
       - name: Python deps
         # crop size check, 3D plan extractor unit test, browser smoke test
         run: |
-          pip install pillow opencv-python-headless numpy pandas scikit-learn playwright
+          pip install pillow opencv-python-headless numpy pandas scikit-learn playwright -r chat/requirements.txt
           playwright install --with-deps chromium
       - name: Tests
         # Parts that need HDB brochures/annexes or large data.gov.sg files (not in the repo) print "skipped".
