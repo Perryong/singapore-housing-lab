@@ -20,7 +20,9 @@ def rest(path, params=None, body=None):
 
 def search(kind, query):
     rows = rest('rpc/search_chunks', body={'query': query, 'kind': kind, 'k': 6})
-    return [{k: v for k, v in r.items() if v is not None and k != 'source'} for r in rows] or 'No match in the saved documents.'
+    return [{'text': r['text'], 'cite': ', '.join(filter(None, (r['title'], r['section'], r['page'] and f"p. {r['page']}",
+                                                              f"saved {r['fetched']}", r['source_url'])))}
+            for r in rows] or 'No match in the saved documents.'
 
 
 def search_hdb_docs(query: str):
@@ -50,8 +52,8 @@ def list_projects(town: str | None = None, status: Literal['launched', 'upcoming
                 or (flat_type and not any(flat_type.lower() in t.lower() for t in r['flat_types'] or [])):
             continue
         cats = r.pop('categories') or {}
-        r['prices'] = {label(cats, c): f"${p['min']:,} to ${p['max']:,}" for c, p in (r['prices'] or {}).items()}
-        out.append({k: v for k, v in r.items() if v})
+        r['prices'] = {label(cats, c): f"${p['min']:,} to ${p['max']:,}" for c, p in (r['prices'] or {}).items()} or 'not announced yet'
+        out.append({k: v for k, v in r.items() if v} | {'cite': f"{r['name']} on BTOlab, {SITE}/web/?p={r['slug']}"})
     return out or 'No project matches those filters.'
 
 
@@ -80,7 +82,7 @@ def get_project(slug: str, fields: list[Field], stack: int | None = None):
         stacks = [s for s in stacks if s['stack'] == stack]
         if not stacks:
             return f"{p['name']} has no stack {stack}."
-    out = {'name': p['name'], 'url': f'{SITE}/web/?p={slug}', 'dataUpdated': p['updated']}
+    out = {'name': p['name'], 'cite': f"{p['name']} on BTOlab, data updated {p['updated']}, {SITE}/web/?p={slug}"}
     for f in dict.fromkeys(fields):
         out[f] = FIELDS[f](p, d, stacks, stack) or 'Not available for this project.'
     return out
@@ -89,7 +91,7 @@ def get_project(slug: str, fields: list[Field], stack: int | None = None):
 def overview(p, d, stacks, stack):
     keep = {k: p[k] for k in ('town', 'status', 'launch', 'classification', 'units', 'flat_types')}
     keep |= {k: d.get(k) for k in ('address', 'availability', 'availabilityNote', 'notes', 'brochure')}
-    keep |= {'minimumOccupationYears': d.get('mopYears'), 'subsidyRecovery': d.get('subsidyRecovery')}
+    keep |= {'minimumOccupationYears': d.get('mopYears'), 'subsidyRecovery': d.get('subsidyRecovery') and f"HDB takes {d['subsidyRecovery']['pct']}% of the resale price"}
     keep['facilities'] = sorted({f['name'] for f in d.get('facilities') or []})
     return {k: v for k, v in keep.items() if v}
 
@@ -112,6 +114,9 @@ def value(p, d, stacks, stack):
     rough = [label(cats, c) for c in d.get('prices') or {} if near and c not in near]
     if rough:                                                     # same rule as rough() in web/value.js
         out['roughMayBeTooHigh'] = rough
+    sale = {label(cats, c): s['ends'] for c, s in (d.get('earliestSale') or {}).items() if s.get('ends')}
+    if sale:
+        out['earliestSaleYear'] = sale                            # given here so the model never works it out itself
     if stack is not None:
         floors = v['byStack'].get(str(stack))
         return {**out, 'byFloor': {f: rng(t) for f, t in floors.items()}} if floors else v['skipped'].get(str(stack))
@@ -138,16 +143,17 @@ def amenities(p, d, stacks, stack):
         near = out.setdefault(a['cat'], [])
         if len(near) < 3:
             near.append({'name': a['name'], 'metres': a['d']})
-    return out
+    return out and {'meaning': 'Up to three nearest of each kind. metres = straight-line distance, not walking distance.', **out}
 
 
 def sun(p, d, stacks, stack):
     if not stacks:
         return None
     cats = d.get('categories') or {}                              # names, so RENT reads "Rental (not for sale)"
-    rows = [{**s, 'type': label(cats, s['type'])} for s in sorted(stacks, key=lambda s: (sum(s['afternoon'].values()), s['stack']))]
+    rows = [{**s, 'type': label(cats, s['type']), 'afternoonAverage': round(sum(s['afternoon'].values()) / len(s['afternoon']), 1)}
+            for s in sorted(stacks, key=lambda s: (sum(s['afternoon'].values()), s['stack']))]
     return {'meaning': "Hours of direct sun on the windows, averaged over the stack's floors, with shadows from neighbouring "
-                       'blocks. faces = compass bearing in degrees (90 east, 270 west).', 'stacks': rows}
+                       'blocks. Sorted by afternoonAverage (the three dates), least first. faces = compass bearing in degrees (90 east, 270 west).', 'stacks': rows}
 
 
 def floor_plans(p, d, stacks, stack):
