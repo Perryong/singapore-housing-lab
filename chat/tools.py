@@ -67,7 +67,8 @@ def label(cats, code):
 
 def get_project(slug: str, fields: list[Field], stack: int | None = None):
     """Exact facts about one project. `slug` comes from list_projects or the page the user is on. Fields:
-    overview (address, units, status, facilities, minimum occupation period, subsidy recovery), prices (launch prices,
+    overview (address, units, status, facilities, minimum occupation period, earliest
+    sale year, subsidy recovery), prices (launch prices,
     waiting time, earliest sale year, nearby resale prices), value (BTOlab's
     estimated resale value today), commute (weekday 8 am minutes to five hubs, bus stops), amenities (nearest of each
     kind, metres in a straight line), sun (direct morning and afternoon sun hours of every stack, least afternoon sun
@@ -91,7 +92,9 @@ def get_project(slug: str, fields: list[Field], stack: int | None = None):
 def overview(p, d, stacks, stack):
     keep = {k: p[k] for k in ('town', 'status', 'launch', 'classification', 'units', 'flat_types')}
     keep |= {k: d.get(k) for k in ('address', 'availability', 'availabilityNote', 'notes', 'brochure')}
-    keep |= {'minimumOccupationYears': d.get('mopYears'), 'subsidyRecovery': d.get('subsidyRecovery') and f"HDB takes {d['subsidyRecovery']['pct']}% of the resale price"}
+    keep |= {'minimumOccupationYears': d.get('mopYears'), 'subsidyRecovery': d.get('subsidyRecovery') and f"HDB takes {d['subsidyRecovery']['pct']}% of the resale price (subsidy recovery, not the resale levy)"}
+    cats = d.get('categories') or {}
+    keep['earliestSale'] = {label(cats, c): {'keysAbout': s.get('keys'), 'year': s['ends']} for c, s in (d.get('earliestSale') or {}).items() if s.get('ends')}
     keep['facilities'] = sorted({f['name'] for f in d.get('facilities') or []})
     return {k: v for k, v in keep.items() if v}
 

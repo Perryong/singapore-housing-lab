@@ -17,6 +17,7 @@ import { card16, face8, RAMP_PM, RAMP_AM, FACE, SHADE_BY, unitCardHtml, stackTab
 import { col, mkRamp, skyColor, makeLabel, pinSprite, addMapTiles, addSitePlan, buildSurround, buildHostRings, makeMoon, makeWeatherFx } from './scene.js';
 import { makeQueue, fetchFeed, computeWeather, heightGrid, liveValues, skyDim, minutesOld } from './weather.js';
 import { openPlan3d } from './plan3d.js';
+import { mountChat } from './chat.js';
 
 const $ = s => document.querySelector(s);
 // a load that fails says so on the stage, with a way to retry, instead of "Loading model…" forever
@@ -54,6 +55,8 @@ $('#badge').textContent = BADGE[P.status](P) + (entry?.availability === 'closed'
 $('#projName').textContent = P.name;
 $('#projMeta').textContent = [P.town, P.classification && `${P.classification}`, P.units && `${P.units.toLocaleString('en-SG')} units`].filter(Boolean).join(' · ');
 $('#name').textContent = P.name; $('#tagline').textContent = P.tagline || ''; $('#notes').textContent = P.notes || '';
+
+mountChat($('#ask'), pid, P.name);
 
 const picker = $('#picker');
 function renderPicker(q = '') { $('#pickList').innerHTML = pickerHtml(INDEX, pid, q); }

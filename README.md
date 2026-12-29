@@ -121,7 +121,9 @@ web/                         the app (no build step): open /web/ or /web/?p=<id>
 blender/build_model.py       layout.json -> study model GLB (unit bodies carry a _UNIT attribute for colouring)
 tools/                       derive, build, trace_siteplan, find_scalebar, grid_tiles, fetch_context,
                              make_bto_project, make_upcoming, make_index
-chat/                        chatbot tools and agent (#26, not on the site yet); python3 -m chat.graph "question" [project-slug]
+api/chat.py                  the chat widget's endpoint (web/chat.js): checks, daily limits, streams the answer.
+                             PYTHONPATH=. python3 api/chat.py serves it with the site on localhost:8781
+chat/                        chatbot tools and agent (#26); pip install -r requirements.txt; python3 -m chat.graph "question" [project-slug]
                              python3 -m chat.eval scores it on chat/eval.json (calls DeepSeek, not run in CI)
 reference/hdb/policy/        HDB rules saved by hand for the chatbot: "# title", "Source: <link>", then the text
 supabase/schema.sql          the chatbot's tables and keyword search; fill them with node tools/supabase_seed.mjs

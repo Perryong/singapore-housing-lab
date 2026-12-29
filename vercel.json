@@ -2,6 +2,12 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": ".",
+  "functions": {
+    "api/chat.py": {
+      "maxDuration": 90,
+      "excludeFiles": "{projects,web,bto}/**"
+    }
+  },
   "redirects": [
     {
       "source": "/",
