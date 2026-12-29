@@ -9,6 +9,11 @@ What the controls on a project page do. The chatbot (#26) searches this file, so
 the project's own blocks and neighbouring buildings are included, clouds are not. More afternoon sun usually means a
 hotter home in the evening.
 
+## Ask BTOlab
+
+"Ask" in the header opens a chat that answers questions about HDB rules, the project you are looking at and how to use
+BTOlab, with its sources. Answers are written by AI and can be wrong. Each visitor can ask 40 questions a day.
+
 ## Sun right now, Time of day and Date
 
 "Sun right now" shows which units are in direct sun at the chosen time. Move "Time of day" or press play to run through

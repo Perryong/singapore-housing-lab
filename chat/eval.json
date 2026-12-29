@@ -31,7 +31,7 @@
  {"q": "What's the nearest MRT to this project?", "expect": "Tampines MRT, about 200 m", "project": "tampines-nova"},
  {"q": "When can I sell a 4-room here?", "expect": "Around 2038: 10-year MOP from keys in about Oct 2028", "project": "tampines-nova"},
  {"q": "Does HDB take a cut when I resell at Berlayar Rise?", "expect": "Yes, 14% subsidy recovery"},
- {"q": "Which 4-room stacks here get the least afternoon sun?", "expect": "Stacks 159, 143 and 137 are the lowest (139 is next). No rental or CCA stacks", "project": "toa-payoh-caldecott-nov-2026"},
+ {"q": "Which 4-room stacks here get the least afternoon sun?", "expect": "Stacks 159 and 143 are the lowest (1.0 hour on average), then 137 and 139 (both 1.5). No rental or CCA stacks", "project": "toa-payoh-caldecott-nov-2026"},
  {"q": "What direction does stack 580 face?", "expect": "East (90 degrees)", "project": "kim-keat-crest"},
  {"q": "Which BTO projects are in Tampines?", "expect": "Tampines Bliss, Tampines Nova, and the upcoming Tampines (Simei) and Tampines (Upper Changi)"},
  {"q": "What's launching in February 2027?", "expect": "Bishan (Bright Hill), Tampines (Simei), Tampines (Upper Changi), Tengah and Toa Payoh (Mount Pleasant)"},

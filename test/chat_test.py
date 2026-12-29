@@ -49,7 +49,8 @@ with patch.object(T, 'rest', fake_rest):
     assert set(p['commute']['to']) >= {'Raffles Place', 'Changi Airport'}
     assert 'no floor plans' in p['floor_plans']                   # Nov 2026 brochures aren't out (#42)
     assert 'straight-line' in p['amenities'].pop('meaning') and all(len(v) <= 3 for v in p['amenities'].values())
-    assert p['overview']['subsidyRecovery'].endswith('% of the resale price')
+    assert '% of the resale price (' in p['overview']['subsidyRecovery']
+    assert {s['year'] for s in p['overview']['earliestSale'].values()} == set(p['value']['earliestSaleYear'].values())
     assert p['overview']['minimumOccupationYears'] == (10 if ROW['classification'] in ('Plus', 'Prime') else 5)
     assert all(v['earliestSaleYear'] > 2030 for v in p['prices'].values())
     assert set(p['value']['earliestSaleYear'].values()) == {v['earliestSaleYear'] for v in p['prices'].values()}
@@ -65,7 +66,7 @@ try:
     import langchain
 except ImportError:
     assert not os.environ.get('CI'), 'CI must install langchain'
-    print('chat agent: skipped (pip install -r chat/requirements.txt)')
+    print('chat agent: skipped (pip install -r requirements.txt)')
     sys.exit()
 
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel  # noqa: E402

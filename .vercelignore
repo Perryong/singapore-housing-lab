@@ -1,6 +1,9 @@
 # Deploy only the static app and its data
 /*
 !/web
+!/api
+!/chat
+!/requirements.txt
 !/projects
 !/bto
 !/404.html
